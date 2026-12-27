@@ -1,0 +1,18 @@
+---
+description: 确认和选择用居中弹框，不用底部动作表
+alwaysApply: true
+---
+
+# 弹框
+
+需要用户确认或在几个操作里选择时，使用居中的 `.alert` 弹框。
+
+不要使用 `.confirmationDialog`，也不要使用从屏幕底部升起的动作表来做这类提示。
+
+```swift
+// ❌ BAD
+.confirmationDialog("删除这个牌组？", isPresented: $confirmingDelete) { ... }
+
+// ✅ GOOD
+.alert("删除这个牌组？", isPresented: $confirmingDelete) { ... }
+```

@@ -1,0 +1,577 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		052983F8FC3792B98ABE2A2F /* hist.c in Sources */ = {isa = PBXBuildFile; fileRef = 3C7D8841625EED0CB59C9136 /* hist.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		108D1F3715F4611E35B61EDA /* zstd_compress_literals.c in Sources */ = {isa = PBXBuildFile; fileRef = 9D6AEE0F5AF8D570F5CE128D /* zstd_compress_literals.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		159315098E80AF43F2BFC97A /* zstd_decompress_block.c in Sources */ = {isa = PBXBuildFile; fileRef = B66109B13520B7BDE028CC8B /* zstd_decompress_block.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		159E019FDE2A5474889855AD /* zstd_double_fast.c in Sources */ = {isa = PBXBuildFile; fileRef = 2A932491006B4FC94EC7BAC5 /* zstd_double_fast.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		170B3D326EE93B46432CD8B5 /* zstd_ddict.c in Sources */ = {isa = PBXBuildFile; fileRef = 13A6DFD765378C056CBA886A /* zstd_ddict.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		17485A5E2041DE47EB4B5D8E /* huf_decompress.c in Sources */ = {isa = PBXBuildFile; fileRef = 29BD5BB6B00F06C46963FC5B /* huf_decompress.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		2223FAE51B81B512032E21C5 /* debug.c in Sources */ = {isa = PBXBuildFile; fileRef = B735B926A5BEBBDDFCD13C5F /* debug.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		225190747FA8DF03721288CB /* zstd_lazy.c in Sources */ = {isa = PBXBuildFile; fileRef = 36801CD81448D654BAC407B2 /* zstd_lazy.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		26DC1C1BAA82FF7B8348CE98 /* CollectionSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5B5EC4ADD2458FA8111289 /* CollectionSchema.swift */; };
+		2D364C17C15DF1304B783328 /* zstd_opt.c in Sources */ = {isa = PBXBuildFile; fileRef = 10445D9DEC0B0C0B3D83B374 /* zstd_opt.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		2FBA3AC23485C7E4891C672F /* entropy_common.c in Sources */ = {isa = PBXBuildFile; fileRef = 17D5B47D6BC5A57E3D42374A /* entropy_common.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		3336D716D1D326B640169105 /* CijianApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF3DE45CD512666AFA39383 /* CijianApp.swift */; };
+		3E772525F9C338AF56682590 /* zstd_compress.c in Sources */ = {isa = PBXBuildFile; fileRef = 667EF3672AA5933EC7DDE248 /* zstd_compress.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		482C352BA607B1B14D994598 /* DeckListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15A24F225D854A4ADEF54517 /* DeckListView.swift */; };
+		4A5997A382CF723BFF3CE927 /* zstd_fast.c in Sources */ = {isa = PBXBuildFile; fileRef = 46E3DB41D95F8797674634E9 /* zstd_fast.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		5012BA68D1A8BD855CDADE34 /* zstd_common.c in Sources */ = {isa = PBXBuildFile; fileRef = CCCCBB6DED496D2321180ED9 /* zstd_common.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		54FE9465AD8B7C43B9C6C90D /* zstdmt_compress.c in Sources */ = {isa = PBXBuildFile; fileRef = EFC0FF406C12C25C4E9A2EB2 /* zstdmt_compress.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		59A8288CD0F60DA4D5A1FD54 /* zstd_compress_sequences.c in Sources */ = {isa = PBXBuildFile; fileRef = 5AAB6E25583334CCE77B2608 /* zstd_compress_sequences.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		5EF1AB293CEF5DAF37BB38B9 /* error_private.c in Sources */ = {isa = PBXBuildFile; fileRef = E121CBB9677E89BA7693D415 /* error_private.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		627A172A6F99E28B0FA2F3B4 /* xxhash.c in Sources */ = {isa = PBXBuildFile; fileRef = 2BCC88DB7B92CD06C46CCF2B /* xxhash.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		6EA64645BE5C036DE7627577 /* ZstdCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 040D07A1CFC6128C6DF329C7 /* ZstdCodec.swift */; };
+		95BE484218E3B5359E8D0974 /* ProtobufLite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40B087EA8DE542B06D76E4CB /* ProtobufLite.swift */; };
+		998567AAB286ECA4CB09404E /* zstd_decompress.c in Sources */ = {isa = PBXBuildFile; fileRef = 183BE0253C550A702FF6EC25 /* zstd_decompress.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		A9D8876973E829779940B06E /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCDFE4928F254C347E33BCAE /* AppModel.swift */; };
+		AB2BAA3BC71F766D6063D821 /* StudyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAEB6802E115E242C8ABC8E6 /* StudyModels.swift */; };
+		ACEF608D86246112A8F56CA2 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2CB38CCD276EEAE0D4808AC /* AppError.swift */; };
+		B24B765DDACE806F8BA349A5 /* threading.c in Sources */ = {isa = PBXBuildFile; fileRef = F7A7CAECCE14C69BCDE2CFC6 /* threading.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		BEB2E948994B077DE07E5ABB /* fse_compress.c in Sources */ = {isa = PBXBuildFile; fileRef = 385DF586AFFCEDAD91B6434F /* fse_compress.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		C57DB6425FA4178F07598473 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0034350A485F64C14728E097 /* ReviewView.swift */; };
+		A1B2C3D41E5F60718293A4B5 /* DeckOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41E5F60718293A4B6 /* DeckOverviewView.swift */; };
+		CD292B9366DD295FA55206B4 /* huf_compress.c in Sources */ = {isa = PBXBuildFile; fileRef = F85921770D26A066D7B5BE16 /* huf_compress.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		D2A2EFA59E4CB6AEC27B9CE9 /* CardRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBBFA9E7214149716327BC6 /* CardRenderer.swift */; };
+		B7C1A9014E2F4A11A9D0C001 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C1A9014E2F4A11A9D0C002 /* SoundPlayer.swift */; };
+		B7C1A9014E2F4A11A9D0C003 /* StudyQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C1A9014E2F4A11A9D0C004 /* StudyQueue.swift */; };
+		B7C1A9014E2F4A11A9D0C005 /* IntervalBalancer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C1A9014E2F4A11A9D0C006 /* IntervalBalancer.swift */; };
+		D30FCD3EBDBA274797064FC7 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7F0A68F59E4C292C5255A20 /* LoginView.swift */; };
+		D752B6B3692CF0657A7BE3FE /* zstd_compress_superblock.c in Sources */ = {isa = PBXBuildFile; fileRef = E1761026219E6061076739E9 /* zstd_compress_superblock.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		D841C28B6A198C93243E0275 /* SQLiteDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF3180D45D9F227362C537B0 /* SQLiteDB.swift */; };
+		E357CF4A25BDB5EC52AF6181 /* ZipReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2CDF0165EE09C867BFBB1C1 /* ZipReader.swift */; };
+		F170B90F57623B754B911AE1 /* fse_decompress.c in Sources */ = {isa = PBXBuildFile; fileRef = 3BEB00B7FEFA08908329D016 /* fse_decompress.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		F80EBE983B6E49EBBB25011C /* zstd_ldm.c in Sources */ = {isa = PBXBuildFile; fileRef = 89E75F8FD021921A359FDCD6 /* zstd_ldm.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		F9CF51F569D0178DDC2DCC36 /* CollectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756651C20AC476E883A33A66 /* CollectionStore.swift */; };
+		FB90684E69A6C96ED866993E /* Cijian/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2B4367B873474FE1C68712A /* Cijian/Assets.xcassets */; };
+		FBE0525A43A92C0F7AA5EFBF /* pool.c in Sources */ = {isa = PBXBuildFile; fileRef = 139678462E18E4A15F7D894F /* pool.c */; settings = {COMPILER_FLAGS = "-DZSTD_DISABLE_ASM=1 -DZSTD_LEGACY_SUPPORT=0 -DXXH_NAMESPACE=ZSTD_"; }; };
+		FF392DD7C955F5D15A1F880A /* CardWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFA83AB834AD4430364F3FC6 /* CardWebView.swift */; };
+		C1A55E010000000000000001 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E010000000000000002 /* ProfileStore.swift */; };
+		C1A55E010000000000000003 /* AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E010000000000000004 /* AvatarView.swift */; };
+		C1A55E010000000000000005 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E010000000000000006 /* ProfileView.swift */; };
+		C1A55E010000000000000007 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E010000000000000008 /* SettingsView.swift */; };
+		C1A55E010000000000000009 /* NumberAdjuster.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E01000000000000000A /* NumberAdjuster.swift */; };
+		C1A55E020000000000000001 /* StudyStatsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E020000000000000002 /* StudyStatsModels.swift */; };
+		C1A55E020000000000000003 /* CollectionStore+Stats.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E020000000000000004 /* CollectionStore+Stats.swift */; };
+		C1A55E020000000000000005 /* StatsCharts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E020000000000000006 /* StatsCharts.swift */; };
+		C1A55E020000000000000007 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E020000000000000008 /* StatsView.swift */; };
+		C1A55E020000000000000009 /* StatsReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E02000000000000000A /* StatsReportView.swift */; };
+		C1A55E030000000000000001 /* LanguageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E030000000000000002 /* LanguageStore.swift */; };
+		C1A55E070000000000000001 /* AppearanceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E070000000000000002 /* AppearanceStore.swift */; };
+		C1A55E040000000000000001 /* AccountWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E040000000000000002 /* AccountWorkspace.swift */; };
+		C1A55E050000000000000001 /* docs in Resources */ = {isa = PBXBuildFile; fileRef = C1A55E050000000000000002 /* docs */; };
+		C1A55E050000000000000003 /* DocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E050000000000000004 /* DocumentView.swift */; };
+		C1A55E060000000000000001 /* CollectionFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E060000000000000002 /* CollectionFactory.swift */; };
+		C1A55E060000000000000003 /* CollectionLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E060000000000000004 /* CollectionLibrary.swift */; };
+		C1A55E060000000000000005 /* CollectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E060000000000000006 /* CollectionService.swift */; };
+		C1A55E060000000000000007 /* DeckPackageSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E060000000000000008 /* DeckPackageSource.swift */; };
+		C1A55E060000000000000009 /* AccountArchiveStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E06000000000000000A /* AccountArchiveStore.swift */; };
+		C1A55E06000000000000000B /* CollectionUpgrade.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E06000000000000000C /* CollectionUpgrade.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0034350A485F64C14728E097 /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReviewView.swift; path = Cijian/Views/ReviewView.swift; sourceTree = "<group>"; };
+		03EB1A15C7FB58A536FF3B11 /* zdict.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zdict.c; path = ../Vendor/zstd/dictBuilder/zdict.c; sourceTree = "<group>"; };
+		040D07A1CFC6128C6DF329C7 /* ZstdCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ZstdCodec.swift; path = Cijian/Support/ZstdCodec.swift; sourceTree = "<group>"; };
+		0CF3DE45CD512666AFA39383 /* CijianApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CijianApp.swift; path = Cijian/CijianApp.swift; sourceTree = "<group>"; };
+		10445D9DEC0B0C0B3D83B374 /* zstd_opt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_opt.c; path = ../Vendor/zstd/compress/zstd_opt.c; sourceTree = "<group>"; };
+		139678462E18E4A15F7D894F /* pool.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = pool.c; path = ../Vendor/zstd/common/pool.c; sourceTree = "<group>"; };
+		13A6DFD765378C056CBA886A /* zstd_ddict.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_ddict.c; path = ../Vendor/zstd/decompress/zstd_ddict.c; sourceTree = "<group>"; };
+		15A24F225D854A4ADEF54517 /* DeckListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeckListView.swift; path = Cijian/Views/DeckListView.swift; sourceTree = "<group>"; };
+		17D5B47D6BC5A57E3D42374A /* entropy_common.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = entropy_common.c; path = ../Vendor/zstd/common/entropy_common.c; sourceTree = "<group>"; };
+		183BE0253C550A702FF6EC25 /* zstd_decompress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_decompress.c; path = ../Vendor/zstd/decompress/zstd_decompress.c; sourceTree = "<group>"; };
+		18D9150952DCE6BFEE827FD4 /* fastcover.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fastcover.c; path = ../Vendor/zstd/dictBuilder/fastcover.c; sourceTree = "<group>"; };
+		1A3977E3BC49CC8C58BFBDA9 /* zstd_v03.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_v03.c; path = ../Vendor/zstd/legacy/zstd_v03.c; sourceTree = "<group>"; };
+		21745A0731FF400E53DB4AB8 /* zbuff_compress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zbuff_compress.c; path = ../Vendor/zstd/deprecated/zbuff_compress.c; sourceTree = "<group>"; };
+		29BD5BB6B00F06C46963FC5B /* huf_decompress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = huf_decompress.c; path = ../Vendor/zstd/decompress/huf_decompress.c; sourceTree = "<group>"; };
+		2A932491006B4FC94EC7BAC5 /* zstd_double_fast.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_double_fast.c; path = ../Vendor/zstd/compress/zstd_double_fast.c; sourceTree = "<group>"; };
+		2BCC88DB7B92CD06C46CCF2B /* xxhash.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = xxhash.c; path = ../Vendor/zstd/common/xxhash.c; sourceTree = "<group>"; };
+		2CBBFA9E7214149716327BC6 /* CardRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CardRenderer.swift; path = Cijian/Study/CardRenderer.swift; sourceTree = "<group>"; };
+		B7C1A9014E2F4A11A9D0C002 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SoundPlayer.swift; path = Cijian/Study/SoundPlayer.swift; sourceTree = "<group>"; };
+		B7C1A9014E2F4A11A9D0C004 /* StudyQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StudyQueue.swift; path = Cijian/Study/StudyQueue.swift; sourceTree = "<group>"; };
+		B7C1A9014E2F4A11A9D0C006 /* IntervalBalancer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IntervalBalancer.swift; path = Cijian/Study/IntervalBalancer.swift; sourceTree = "<group>"; };
+		36801CD81448D654BAC407B2 /* zstd_lazy.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_lazy.c; path = ../Vendor/zstd/compress/zstd_lazy.c; sourceTree = "<group>"; };
+		385DF586AFFCEDAD91B6434F /* fse_compress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fse_compress.c; path = ../Vendor/zstd/compress/fse_compress.c; sourceTree = "<group>"; };
+		38A007151ABE87CC01A5B6E9 /* Cijian.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cijian.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		38F500DF4494CAC9EE9C6B97 /* cover.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cover.c; path = ../Vendor/zstd/dictBuilder/cover.c; sourceTree = "<group>"; };
+		3AAB3FD983B0646E322E918C /* zstd_v04.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_v04.c; path = ../Vendor/zstd/legacy/zstd_v04.c; sourceTree = "<group>"; };
+		3BEB00B7FEFA08908329D016 /* fse_decompress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fse_decompress.c; path = ../Vendor/zstd/common/fse_decompress.c; sourceTree = "<group>"; };
+		3C7D8841625EED0CB59C9136 /* hist.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = hist.c; path = ../Vendor/zstd/compress/hist.c; sourceTree = "<group>"; };
+		40B087EA8DE542B06D76E4CB /* ProtobufLite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProtobufLite.swift; path = Cijian/Support/ProtobufLite.swift; sourceTree = "<group>"; };
+		46E3DB41D95F8797674634E9 /* zstd_fast.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_fast.c; path = ../Vendor/zstd/compress/zstd_fast.c; sourceTree = "<group>"; };
+		55721579354790FEDD7F7554 /* zbuff_common.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zbuff_common.c; path = ../Vendor/zstd/deprecated/zbuff_common.c; sourceTree = "<group>"; };
+		5AAB6E25583334CCE77B2608 /* zstd_compress_sequences.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_compress_sequences.c; path = ../Vendor/zstd/compress/zstd_compress_sequences.c; sourceTree = "<group>"; };
+		667EF3672AA5933EC7DDE248 /* zstd_compress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_compress.c; path = ../Vendor/zstd/compress/zstd_compress.c; sourceTree = "<group>"; };
+		6C5B5EC4ADD2458FA8111289 /* CollectionSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CollectionSchema.swift; path = Cijian/Storage/CollectionSchema.swift; sourceTree = "<group>"; };
+		756651C20AC476E883A33A66 /* CollectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CollectionStore.swift; path = Cijian/Storage/CollectionStore.swift; sourceTree = "<group>"; };
+		89E75F8FD021921A359FDCD6 /* zstd_ldm.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_ldm.c; path = ../Vendor/zstd/compress/zstd_ldm.c; sourceTree = "<group>"; };
+		9479257848954DDBFEEF4880 /* zstd_v06.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_v06.c; path = ../Vendor/zstd/legacy/zstd_v06.c; sourceTree = "<group>"; };
+		9D6AEE0F5AF8D570F5CE128D /* zstd_compress_literals.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_compress_literals.c; path = ../Vendor/zstd/compress/zstd_compress_literals.c; sourceTree = "<group>"; };
+		B2A96FCF64FB62A279E7539F /* divsufsort.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = divsufsort.c; path = ../Vendor/zstd/dictBuilder/divsufsort.c; sourceTree = "<group>"; };
+		B2B4367B873474FE1C68712A /* Cijian/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Cijian/Assets.xcassets; sourceTree = "<group>"; };
+		B66109B13520B7BDE028CC8B /* zstd_decompress_block.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_decompress_block.c; path = ../Vendor/zstd/decompress/zstd_decompress_block.c; sourceTree = "<group>"; };
+		B735B926A5BEBBDDFCD13C5F /* debug.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = debug.c; path = ../Vendor/zstd/common/debug.c; sourceTree = "<group>"; };
+		C098EA0D39C96A4201DF5255 /* Cijian/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Cijian/Info.plist; sourceTree = "<group>"; };
+		C2CB38CCD276EEAE0D4808AC /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppError.swift; path = Cijian/Support/AppError.swift; sourceTree = "<group>"; };
+		C2CDF0165EE09C867BFBB1C1 /* ZipReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ZipReader.swift; path = Cijian/Import/ZipReader.swift; sourceTree = "<group>"; };
+		C7F0A68F59E4C292C5255A20 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LoginView.swift; path = Cijian/Views/LoginView.swift; sourceTree = "<group>"; };
+		A1B2C3D41E5F60718293A4B6 /* DeckOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeckOverviewView.swift; path = Cijian/Views/DeckOverviewView.swift; sourceTree = "<group>"; };
+		CAEB6802E115E242C8ABC8E6 /* StudyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StudyModels.swift; path = Cijian/Storage/StudyModels.swift; sourceTree = "<group>"; };
+		CCCCBB6DED496D2321180ED9 /* zstd_common.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_common.c; path = ../Vendor/zstd/common/zstd_common.c; sourceTree = "<group>"; };
+		CE0598190A6B6E9AE5205B8B /* Cijian/Cijian-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Cijian/Cijian-Bridging-Header.h"; sourceTree = "<group>"; };
+		D7ECE9C014AE1007889F738B /* zstd_v02.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_v02.c; path = ../Vendor/zstd/legacy/zstd_v02.c; sourceTree = "<group>"; };
+		DDAA720103DFCE54626F4BE1 /* zstd_v01.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_v01.c; path = ../Vendor/zstd/legacy/zstd_v01.c; sourceTree = "<group>"; };
+		DF3180D45D9F227362C537B0 /* SQLiteDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SQLiteDB.swift; path = Cijian/Storage/SQLiteDB.swift; sourceTree = "<group>"; };
+		DFA83AB834AD4430364F3FC6 /* CardWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CardWebView.swift; path = Cijian/Views/CardWebView.swift; sourceTree = "<group>"; };
+		E121CBB9677E89BA7693D415 /* error_private.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = error_private.c; path = ../Vendor/zstd/common/error_private.c; sourceTree = "<group>"; };
+		E1761026219E6061076739E9 /* zstd_compress_superblock.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_compress_superblock.c; path = ../Vendor/zstd/compress/zstd_compress_superblock.c; sourceTree = "<group>"; };
+		E8F5875289F28854B4942972 /* zstd_v07.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_v07.c; path = ../Vendor/zstd/legacy/zstd_v07.c; sourceTree = "<group>"; };
+		ED3B5B5FA845C320FF1227FA /* zstd_v05.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstd_v05.c; path = ../Vendor/zstd/legacy/zstd_v05.c; sourceTree = "<group>"; };
+		EFC0FF406C12C25C4E9A2EB2 /* zstdmt_compress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zstdmt_compress.c; path = ../Vendor/zstd/compress/zstdmt_compress.c; sourceTree = "<group>"; };
+		F7A7CAECCE14C69BCDE2CFC6 /* threading.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = threading.c; path = ../Vendor/zstd/common/threading.c; sourceTree = "<group>"; };
+		F7C0006598AAD7BF20C55AF4 /* zbuff_decompress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = zbuff_decompress.c; path = ../Vendor/zstd/deprecated/zbuff_decompress.c; sourceTree = "<group>"; };
+		F85921770D26A066D7B5BE16 /* huf_compress.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = huf_compress.c; path = ../Vendor/zstd/compress/huf_compress.c; sourceTree = "<group>"; };
+		FCDFE4928F254C347E33BCAE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppModel.swift; path = Cijian/AppModel.swift; sourceTree = "<group>"; };
+		C1A55E010000000000000002 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProfileStore.swift; path = Cijian/Support/ProfileStore.swift; sourceTree = "<group>"; };
+		C1A55E010000000000000004 /* AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AvatarView.swift; path = Cijian/Views/AvatarView.swift; sourceTree = "<group>"; };
+		C1A55E010000000000000006 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ProfileView.swift; path = Cijian/Views/ProfileView.swift; sourceTree = "<group>"; };
+		C1A55E010000000000000008 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsView.swift; path = Cijian/Views/SettingsView.swift; sourceTree = "<group>"; };
+		C1A55E01000000000000000A /* NumberAdjuster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NumberAdjuster.swift; path = Cijian/Views/NumberAdjuster.swift; sourceTree = "<group>"; };
+		C1A55E020000000000000002 /* StudyStatsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StudyStatsModels.swift; path = Cijian/Storage/StudyStatsModels.swift; sourceTree = "<group>"; };
+		C1A55E020000000000000004 /* CollectionStore+Stats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CollectionStore+Stats.swift"; path = "Cijian/Storage/CollectionStore+Stats.swift"; sourceTree = "<group>"; };
+		C1A55E020000000000000006 /* StatsCharts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StatsCharts.swift; path = Cijian/Views/StatsCharts.swift; sourceTree = "<group>"; };
+		C1A55E020000000000000008 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StatsView.swift; path = Cijian/Views/StatsView.swift; sourceTree = "<group>"; };
+		C1A55E02000000000000000A /* StatsReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StatsReportView.swift; path = Cijian/Views/StatsReportView.swift; sourceTree = "<group>"; };
+		C1A55E030000000000000002 /* LanguageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LanguageStore.swift; path = Cijian/Support/LanguageStore.swift; sourceTree = "<group>"; };
+		C1A55E070000000000000002 /* AppearanceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppearanceStore.swift; path = Cijian/Support/AppearanceStore.swift; sourceTree = "<group>"; };
+		C1A55E040000000000000002 /* AccountWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AccountWorkspace.swift; path = Cijian/Support/AccountWorkspace.swift; sourceTree = "<group>"; };
+		C1A55E050000000000000002 /* docs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = docs; path = ../docs; sourceTree = SOURCE_ROOT; };
+		C1A55E050000000000000004 /* DocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DocumentView.swift; path = Cijian/Views/DocumentView.swift; sourceTree = "<group>"; };
+		C1A55E060000000000000002 /* CollectionFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CollectionFactory.swift; path = Cijian/Storage/CollectionFactory.swift; sourceTree = "<group>"; };
+		C1A55E060000000000000004 /* CollectionLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CollectionLibrary.swift; path = Cijian/Storage/CollectionLibrary.swift; sourceTree = "<group>"; };
+		C1A55E060000000000000006 /* CollectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CollectionService.swift; path = Cijian/Storage/CollectionService.swift; sourceTree = "<group>"; };
+		C1A55E060000000000000008 /* DeckPackageSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeckPackageSource.swift; path = Cijian/Import/DeckPackageSource.swift; sourceTree = "<group>"; };
+		C1A55E06000000000000000A /* AccountArchiveStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AccountArchiveStore.swift; path = Cijian/Archive/AccountArchiveStore.swift; sourceTree = "<group>"; };
+		C1A55E06000000000000000C /* CollectionUpgrade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CollectionUpgrade.swift; path = Cijian/Storage/CollectionUpgrade.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CF5BDB0BEAFE176F9629192A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00C45FD35CB0F9C5F764F070 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				38A007151ABE87CC01A5B6E9 /* Cijian.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1A911DB0AE1A08181A27D02E /* zstd */ = {
+			isa = PBXGroup;
+			children = (
+				B735B926A5BEBBDDFCD13C5F /* debug.c */,
+				17D5B47D6BC5A57E3D42374A /* entropy_common.c */,
+				E121CBB9677E89BA7693D415 /* error_private.c */,
+				3BEB00B7FEFA08908329D016 /* fse_decompress.c */,
+				139678462E18E4A15F7D894F /* pool.c */,
+				F7A7CAECCE14C69BCDE2CFC6 /* threading.c */,
+				2BCC88DB7B92CD06C46CCF2B /* xxhash.c */,
+				CCCCBB6DED496D2321180ED9 /* zstd_common.c */,
+				385DF586AFFCEDAD91B6434F /* fse_compress.c */,
+				3C7D8841625EED0CB59C9136 /* hist.c */,
+				F85921770D26A066D7B5BE16 /* huf_compress.c */,
+				667EF3672AA5933EC7DDE248 /* zstd_compress.c */,
+				9D6AEE0F5AF8D570F5CE128D /* zstd_compress_literals.c */,
+				5AAB6E25583334CCE77B2608 /* zstd_compress_sequences.c */,
+				E1761026219E6061076739E9 /* zstd_compress_superblock.c */,
+				2A932491006B4FC94EC7BAC5 /* zstd_double_fast.c */,
+				46E3DB41D95F8797674634E9 /* zstd_fast.c */,
+				36801CD81448D654BAC407B2 /* zstd_lazy.c */,
+				89E75F8FD021921A359FDCD6 /* zstd_ldm.c */,
+				10445D9DEC0B0C0B3D83B374 /* zstd_opt.c */,
+				EFC0FF406C12C25C4E9A2EB2 /* zstdmt_compress.c */,
+				29BD5BB6B00F06C46963FC5B /* huf_decompress.c */,
+				13A6DFD765378C056CBA886A /* zstd_ddict.c */,
+				183BE0253C550A702FF6EC25 /* zstd_decompress.c */,
+				B66109B13520B7BDE028CC8B /* zstd_decompress_block.c */,
+				55721579354790FEDD7F7554 /* zbuff_common.c */,
+				21745A0731FF400E53DB4AB8 /* zbuff_compress.c */,
+				F7C0006598AAD7BF20C55AF4 /* zbuff_decompress.c */,
+				38F500DF4494CAC9EE9C6B97 /* cover.c */,
+				B2A96FCF64FB62A279E7539F /* divsufsort.c */,
+				18D9150952DCE6BFEE827FD4 /* fastcover.c */,
+				03EB1A15C7FB58A536FF3B11 /* zdict.c */,
+				DDAA720103DFCE54626F4BE1 /* zstd_v01.c */,
+				D7ECE9C014AE1007889F738B /* zstd_v02.c */,
+				1A3977E3BC49CC8C58BFBDA9 /* zstd_v03.c */,
+				3AAB3FD983B0646E322E918C /* zstd_v04.c */,
+				ED3B5B5FA845C320FF1227FA /* zstd_v05.c */,
+				9479257848954DDBFEEF4880 /* zstd_v06.c */,
+				E8F5875289F28854B4942972 /* zstd_v07.c */,
+			);
+			name = zstd;
+			sourceTree = "<group>";
+		};
+		6E561478C8B2EF0A22345336 /* Cijian */ = {
+			isa = PBXGroup;
+			children = (
+				0CF3DE45CD512666AFA39383 /* CijianApp.swift */,
+				FCDFE4928F254C347E33BCAE /* AppModel.swift */,
+				CAEB6802E115E242C8ABC8E6 /* StudyModels.swift */,
+				756651C20AC476E883A33A66 /* CollectionStore.swift */,
+				DF3180D45D9F227362C537B0 /* SQLiteDB.swift */,
+				6C5B5EC4ADD2458FA8111289 /* CollectionSchema.swift */,
+				2CBBFA9E7214149716327BC6 /* CardRenderer.swift */,
+				B7C1A9014E2F4A11A9D0C002 /* SoundPlayer.swift */,
+				B7C1A9014E2F4A11A9D0C004 /* StudyQueue.swift */,
+				B7C1A9014E2F4A11A9D0C006 /* IntervalBalancer.swift */,
+				40B087EA8DE542B06D76E4CB /* ProtobufLite.swift */,
+				C2CB38CCD276EEAE0D4808AC /* AppError.swift */,
+				040D07A1CFC6128C6DF329C7 /* ZstdCodec.swift */,
+				C1A55E030000000000000002 /* LanguageStore.swift */,
+				C1A55E070000000000000002 /* AppearanceStore.swift */,
+				C1A55E040000000000000002 /* AccountWorkspace.swift */,
+				C1A55E010000000000000002 /* ProfileStore.swift */,
+				C1A55E060000000000000002 /* CollectionFactory.swift */,
+				C1A55E060000000000000004 /* CollectionLibrary.swift */,
+				C1A55E060000000000000006 /* CollectionService.swift */,
+				C1A55E06000000000000000C /* CollectionUpgrade.swift */,
+				C1A55E060000000000000008 /* DeckPackageSource.swift */,
+				C1A55E06000000000000000A /* AccountArchiveStore.swift */,
+				C2CDF0165EE09C867BFBB1C1 /* ZipReader.swift */,
+				DFA83AB834AD4430364F3FC6 /* CardWebView.swift */,
+				15A24F225D854A4ADEF54517 /* DeckListView.swift */,
+				A1B2C3D41E5F60718293A4B6 /* DeckOverviewView.swift */,
+				C7F0A68F59E4C292C5255A20 /* LoginView.swift */,
+				0034350A485F64C14728E097 /* ReviewView.swift */,
+				C1A55E010000000000000004 /* AvatarView.swift */,
+				C1A55E010000000000000006 /* ProfileView.swift */,
+				C1A55E010000000000000008 /* SettingsView.swift */,
+				C1A55E01000000000000000A /* NumberAdjuster.swift */,
+				C1A55E020000000000000002 /* StudyStatsModels.swift */,
+				C1A55E020000000000000004 /* CollectionStore+Stats.swift */,
+				C1A55E020000000000000006 /* StatsCharts.swift */,
+				C1A55E020000000000000008 /* StatsView.swift */,
+				C1A55E02000000000000000A /* StatsReportView.swift */,
+				C1A55E050000000000000004 /* DocumentView.swift */,
+				C1A55E050000000000000002 /* docs */,
+				B2B4367B873474FE1C68712A /* Cijian/Assets.xcassets */,
+				C098EA0D39C96A4201DF5255 /* Cijian/Info.plist */,
+				CE0598190A6B6E9AE5205B8B /* Cijian/Cijian-Bridging-Header.h */,
+			);
+			name = Cijian;
+			sourceTree = "<group>";
+		};
+		ADCF10F76EBF2A74473E9DC4 = {
+			isa = PBXGroup;
+			children = (
+				6E561478C8B2EF0A22345336 /* Cijian */,
+				1A911DB0AE1A08181A27D02E /* zstd */,
+				00C45FD35CB0F9C5F764F070 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E8A3AD980EC179856012B7E /* Cijian */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C4794A3DC1EEE454665681A /* Build configuration list for PBXNativeTarget "Cijian" */;
+			buildPhases = (
+				1CDF2F71A52B082132B04DFF /* Sources */,
+				CF5BDB0BEAFE176F9629192A /* Frameworks */,
+				C02F1309AF4906C92F1EAD44 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Cijian;
+			productName = Cijian;
+			productReference = 38A007151ABE87CC01A5B6E9 /* Cijian.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0E8A3AD980EC179856012B7E = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 49194880C05874E51231967E /* Build configuration list for PBXProject "Cijian" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = ADCF10F76EBF2A74473E9DC4;
+			productRefGroup = 00C45FD35CB0F9C5F764F070 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E8A3AD980EC179856012B7E /* Cijian */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C02F1309AF4906C92F1EAD44 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB90684E69A6C96ED866993E /* Cijian/Assets.xcassets in Resources */,
+				C1A55E050000000000000001 /* docs in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1CDF2F71A52B082132B04DFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3336D716D1D326B640169105 /* CijianApp.swift in Sources */,
+				A9D8876973E829779940B06E /* AppModel.swift in Sources */,
+				AB2BAA3BC71F766D6063D821 /* StudyModels.swift in Sources */,
+				F9CF51F569D0178DDC2DCC36 /* CollectionStore.swift in Sources */,
+				D841C28B6A198C93243E0275 /* SQLiteDB.swift in Sources */,
+				26DC1C1BAA82FF7B8348CE98 /* CollectionSchema.swift in Sources */,
+				D2A2EFA59E4CB6AEC27B9CE9 /* CardRenderer.swift in Sources */,
+				B7C1A9014E2F4A11A9D0C001 /* SoundPlayer.swift in Sources */,
+				B7C1A9014E2F4A11A9D0C003 /* StudyQueue.swift in Sources */,
+				B7C1A9014E2F4A11A9D0C005 /* IntervalBalancer.swift in Sources */,
+				95BE484218E3B5359E8D0974 /* ProtobufLite.swift in Sources */,
+				ACEF608D86246112A8F56CA2 /* AppError.swift in Sources */,
+				6EA64645BE5C036DE7627577 /* ZstdCodec.swift in Sources */,
+				C1A55E010000000000000001 /* ProfileStore.swift in Sources */,
+				C1A55E060000000000000001 /* CollectionFactory.swift in Sources */,
+				C1A55E060000000000000003 /* CollectionLibrary.swift in Sources */,
+				C1A55E060000000000000005 /* CollectionService.swift in Sources */,
+				C1A55E06000000000000000B /* CollectionUpgrade.swift in Sources */,
+				C1A55E060000000000000007 /* DeckPackageSource.swift in Sources */,
+				C1A55E060000000000000009 /* AccountArchiveStore.swift in Sources */,
+				E357CF4A25BDB5EC52AF6181 /* ZipReader.swift in Sources */,
+				FF392DD7C955F5D15A1F880A /* CardWebView.swift in Sources */,
+				482C352BA607B1B14D994598 /* DeckListView.swift in Sources */,
+				A1B2C3D41E5F60718293A4B5 /* DeckOverviewView.swift in Sources */,
+				D30FCD3EBDBA274797064FC7 /* LoginView.swift in Sources */,
+				C57DB6425FA4178F07598473 /* ReviewView.swift in Sources */,
+				C1A55E010000000000000003 /* AvatarView.swift in Sources */,
+				C1A55E010000000000000005 /* ProfileView.swift in Sources */,
+				C1A55E010000000000000007 /* SettingsView.swift in Sources */,
+				C1A55E010000000000000009 /* NumberAdjuster.swift in Sources */,
+				C1A55E020000000000000001 /* StudyStatsModels.swift in Sources */,
+				C1A55E020000000000000003 /* CollectionStore+Stats.swift in Sources */,
+				C1A55E020000000000000005 /* StatsCharts.swift in Sources */,
+				C1A55E020000000000000007 /* StatsView.swift in Sources */,
+				C1A55E020000000000000009 /* StatsReportView.swift in Sources */,
+				C1A55E030000000000000001 /* LanguageStore.swift in Sources */,
+				C1A55E070000000000000001 /* AppearanceStore.swift in Sources */,
+				C1A55E040000000000000001 /* AccountWorkspace.swift in Sources */,
+				C1A55E050000000000000003 /* DocumentView.swift in Sources */,
+				2223FAE51B81B512032E21C5 /* debug.c in Sources */,
+				2FBA3AC23485C7E4891C672F /* entropy_common.c in Sources */,
+				5EF1AB293CEF5DAF37BB38B9 /* error_private.c in Sources */,
+				F170B90F57623B754B911AE1 /* fse_decompress.c in Sources */,
+				FBE0525A43A92C0F7AA5EFBF /* pool.c in Sources */,
+				B24B765DDACE806F8BA349A5 /* threading.c in Sources */,
+				627A172A6F99E28B0FA2F3B4 /* xxhash.c in Sources */,
+				5012BA68D1A8BD855CDADE34 /* zstd_common.c in Sources */,
+				BEB2E948994B077DE07E5ABB /* fse_compress.c in Sources */,
+				052983F8FC3792B98ABE2A2F /* hist.c in Sources */,
+				CD292B9366DD295FA55206B4 /* huf_compress.c in Sources */,
+				3E772525F9C338AF56682590 /* zstd_compress.c in Sources */,
+				108D1F3715F4611E35B61EDA /* zstd_compress_literals.c in Sources */,
+				59A8288CD0F60DA4D5A1FD54 /* zstd_compress_sequences.c in Sources */,
+				D752B6B3692CF0657A7BE3FE /* zstd_compress_superblock.c in Sources */,
+				159E019FDE2A5474889855AD /* zstd_double_fast.c in Sources */,
+				4A5997A382CF723BFF3CE927 /* zstd_fast.c in Sources */,
+				225190747FA8DF03721288CB /* zstd_lazy.c in Sources */,
+				F80EBE983B6E49EBBB25011C /* zstd_ldm.c in Sources */,
+				2D364C17C15DF1304B783328 /* zstd_opt.c in Sources */,
+				54FE9465AD8B7C43B9C6C90D /* zstdmt_compress.c in Sources */,
+				17485A5E2041DE47EB4B5D8E /* huf_decompress.c in Sources */,
+				170B3D326EE93B46432CD8B5 /* zstd_ddict.c in Sources */,
+				998567AAB286ECA4CB09404E /* zstd_decompress.c in Sources */,
+				159315098E80AF43F2BFC97A /* zstd_decompress_block.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		33F0C6CCEF74F8BF16BB4617 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7D578KFCVQ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/../Vendor/zstd",
+					"$(PROJECT_DIR)/../Vendor/zstd/common",
+				);
+				INFOPLIST_FILE = Cijian/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "词笺";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DZSTD_DISABLE_ASM=1",
+					"-DZSTD_LEGACY_SUPPORT=0",
+					"-DZSTD_STATIC_LINKING_ONLY",
+					"-DZDICT_STATIC_LINKING_ONLY",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.cijian.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Cijian/Cijian-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		62C0502E9DD2F4A0E153A290 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1076DB52F6D567F23A74575 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A7FBA4F38FC1C6EE9D9D943B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7D578KFCVQ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/../Vendor/zstd",
+					"$(PROJECT_DIR)/../Vendor/zstd/common",
+				);
+				INFOPLIST_FILE = Cijian/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "词笺";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DZSTD_DISABLE_ASM=1",
+					"-DZSTD_LEGACY_SUPPORT=0",
+					"-DZSTD_STATIC_LINKING_ONLY",
+					"-DZDICT_STATIC_LINKING_ONLY",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = local.cijian.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Cijian/Cijian-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		49194880C05874E51231967E /* Build configuration list for PBXProject "Cijian" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62C0502E9DD2F4A0E153A290 /* Debug */,
+				A1076DB52F6D567F23A74575 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6C4794A3DC1EEE454665681A /* Build configuration list for PBXNativeTarget "Cijian" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				33F0C6CCEF74F8BF16BB4617 /* Debug */,
+				A7FBA4F38FC1C6EE9D9D943B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}
