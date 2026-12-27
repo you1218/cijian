@@ -20,6 +20,7 @@ struct LoginView: View {
     @State private var exportingBackup = false
     @State private var pendingBackupURL: URL?
     @State private var exportDocument: BackupFileDocument?
+    @State private var exportTempURL: URL?
     @State private var errorText: String?
     @State private var importSheetError: String?
     @State private var appearanceExpanded = false
@@ -79,7 +80,17 @@ struct LoginView: View {
             document: exportDocument,
             contentType: backupType,
             defaultFilename: L10n.t("词笺备份", "Cijian Backup")
-        ) { _ in }
+        ) { _ in
+            model.collectionService.discardImportedCopy(exportTempURL)
+            exportTempURL = nil
+            exportDocument = nil
+        }
+        .onChange(of: showingImport) { _, showing in
+            if !showing {
+                model.collectionService.discardImportedCopy(pendingBackupURL)
+                pendingBackupURL = nil
+            }
+        }
         .sheet(isPresented: $showingExport) {
             accountPickerSheet(
                 title: L10n.t("导出账号", "Export accounts"),
@@ -388,11 +399,14 @@ struct LoginView: View {
     private func exportSelectedAccounts() {
         do {
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("cijian-backup-\(UUID().uuidString).cjbackup")
+            exportTempURL = url
             try model.exportAccounts(Array(selectedBackupAccounts), to: url)
             exportDocument = BackupFileDocument(url: url)
             showingExport = false
             exportingBackup = true
         } catch {
+            model.collectionService.discardImportedCopy(exportTempURL)
+            exportTempURL = nil
             errorText = error.localizedDescription
         }
     }
@@ -402,11 +416,18 @@ struct LoginView: View {
         case .success(let url):
             do {
                 let localURL = try copyBackupToTemporaryFile(url)
-                pendingBackupURL = localURL
-                backupAccounts = try model.previewBackup(at: localURL)
-                selectedBackupAccounts = Set(backupAccounts)
-                importSheetError = nil
-                showingImport = true
+                model.collectionService.discardImportedCopy(url)
+                do {
+                    pendingBackupURL = localURL
+                    backupAccounts = try model.previewBackup(at: localURL)
+                    selectedBackupAccounts = Set(backupAccounts)
+                    importSheetError = nil
+                    showingImport = true
+                } catch {
+                    model.collectionService.discardImportedCopy(localURL)
+                    pendingBackupURL = nil
+                    throw error
+                }
             } catch {
                 errorText = error.localizedDescription
             }

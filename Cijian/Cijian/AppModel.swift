@@ -21,6 +21,7 @@ final class AppModel: ObservableObject {
     var canEditStudyLimits: Bool { !isBusy }
 
     init() {
+        collectionService.clearRuntimeCache()
         refreshAccounts()
         if let last = AccountWorkspace.shared.lastAccountName(),
            accounts.contains(where: { AccountKey.normalize($0.displayName) == AccountKey.normalize(last) }) {
@@ -162,11 +163,13 @@ final class AppModel: ObservableObject {
             let report = try await Task.detached(priority: .userInitiated) { [collectionService] in
                 try collectionService.importPackage(from: url)
             }.value
+            collectionService.discardImportedCopy(url)
             importReport = report
             refreshDecks()
             await refreshStorageUsage()
             return nil
         } catch {
+            collectionService.discardImportedCopy(url)
             return error.localizedDescription
         }
     }
@@ -216,6 +219,7 @@ final class AppModel: ObservableObject {
                     }
                 }
             } else {
+                collectionService.discardImportedCopy(pendingImportURL)
                 pendingImportURL = url
                 errorText = L10n.t("请先进入一个账号，再导入这个词笺包。", "Open an account first, then import this deck package.")
             }

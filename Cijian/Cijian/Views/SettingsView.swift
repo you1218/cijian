@@ -16,6 +16,7 @@ struct SettingsView: View {
     @State private var showingImporter = false
     @State private var exportingBackup = false
     @State private var exportDocument: BackupFileDocument?
+    @State private var exportTempURL: URL?
     @State private var showingBackupAccounts = false
     @State private var backupAccounts: [String] = []
     @State private var selectedBackupAccounts: Set<String> = []
@@ -216,7 +217,17 @@ struct SettingsView: View {
                 document: exportDocument,
                 contentType: UTType(filenameExtension: "cjbackup") ?? .data,
                 defaultFilename: model.username.isEmpty ? "cijian-backup" : model.username
-            ) { _ in }
+            ) { _ in
+                model.collectionService.discardImportedCopy(exportTempURL)
+                exportTempURL = nil
+                exportDocument = nil
+            }
+            .onChange(of: showingBackupAccounts) { _, showing in
+                if !showing {
+                    model.collectionService.discardImportedCopy(pendingBackupURL)
+                    pendingBackupURL = nil
+                }
+            }
             .preferredColorScheme(appearance.resolvedScheme)
             .task {
                 await refreshSettings()
@@ -290,8 +301,16 @@ struct SettingsView: View {
         case .success(let url):
             do {
                 let localURL = try copyBackupToTemporaryFile(url)
-                let accounts = try model.previewBackup(at: localURL)
+                model.collectionService.discardImportedCopy(url)
+                let accounts: [String]
+                do {
+                    accounts = try model.previewBackup(at: localURL)
+                } catch {
+                    model.collectionService.discardImportedCopy(localURL)
+                    throw error
+                }
                 guard !accounts.isEmpty else {
+                    model.collectionService.discardImportedCopy(localURL)
                     throw AppError.message(L10n.t("这份备份里没有账号", "This backup does not contain any accounts"))
                 }
                 pendingBackupURL = localURL
@@ -338,10 +357,13 @@ struct SettingsView: View {
     private func exportCurrentAccount() {
         do {
             let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(model.username)-backup.cjbackup")
+            exportTempURL = url
             try model.exportAccounts([model.username], to: url)
             exportDocument = BackupFileDocument(url: url)
             exportingBackup = true
         } catch {
+            model.collectionService.discardImportedCopy(exportTempURL)
+            exportTempURL = nil
             errorText = error.localizedDescription
         }
     }

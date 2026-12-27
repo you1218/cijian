@@ -113,6 +113,14 @@ final class CollectionService {
         }
     }
 
+    func discardImportedCopy(_ url: URL?) {
+        guard let url else { return }
+        let path = url.resolvingSymlinksInPath().standardizedFileURL.path
+        let roots = ownedTemporaryRoots()
+        guard roots.contains(where: { path == $0 || path.hasPrefix($0 + "/") }) else { return }
+        try? FileManager.default.removeItem(at: url)
+    }
+
     private func importAccount(named sourceName: String, into destinationName: String, from url: URL) throws {
         try AccountWorkspace.shared.prepareAccountDirectory(username: destinationName)
         let root = AccountWorkspace.shared.root(for: destinationName)
@@ -205,14 +213,33 @@ final class CollectionService {
         if let files = try? FileManager.default.contentsOfDirectory(at: temp, includingPropertiesForKeys: [.isDirectoryKey]) {
             leftovers += files.filter { url in
                 let name = url.lastPathComponent
-                return name.hasPrefix("cijian-") || name.hasSuffix(".cjbackup")
+                let lowered = name.lowercased()
+                return name.hasPrefix("cijian-") || lowered.hasSuffix(".cjbackup") || lowered.hasSuffix(".apkg")
             }
         }
         let usersRoot = AccountWorkspace.shared.usersRoot
         if let files = try? FileManager.default.contentsOfDirectory(at: usersRoot, includingPropertiesForKeys: [.isDirectoryKey]) {
             leftovers += files.filter { $0.lastPathComponent.hasSuffix(".restoring") }
         }
+        let inbox = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Inbox", isDirectory: true)
+        if let files = try? FileManager.default.contentsOfDirectory(at: inbox, includingPropertiesForKeys: [.isRegularFileKey]) {
+            leftovers += files.filter { url in
+                let ext = url.pathExtension.lowercased()
+                return ext == "apkg" || ext == "cjbackup"
+            }
+        }
         return leftovers
+    }
+
+    private func ownedTemporaryRoots() -> [String] {
+        let temporary = FileManager.default.temporaryDirectory.resolvingSymlinksInPath().standardizedFileURL.path
+        let inbox = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Inbox", isDirectory: true)
+            .resolvingSymlinksInPath()
+            .standardizedFileURL
+            .path
+        return [temporary, inbox]
     }
 
     private func itemSize(_ url: URL) -> Int64 {

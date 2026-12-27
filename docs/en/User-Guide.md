@@ -93,7 +93,7 @@ In Options you can:
 - See the current daily new-card and review limits for all decks, then open settings to change every deck or one deck. A change starts on the next study day. Today’s plan stays the same. To study more today, use custom study
 - Import a deck package
 - Import or export a backup of the current account
-- See storage used by the collection, media, avatar, and temporary files, and clear leftover files from imports or backups
+- See storage used by the collection, media, avatar, and temporary files, and clear leftover files from imports or backups. Opening the app again also removes those leftovers
 - Switch between 简体中文 and English. Options stays open and changes to the new language
 - Choose Light, Dark, or System. Options refreshes with the new appearance
 - See the version, developer Alex, contact email, user guide, privacy notice, and terms of use
