@@ -21,9 +21,9 @@ Importing a deck package merges into the current account and tries to keep exist
 
 When deleting a deck, a confirmation dialog asks whether to clear its study records. If you keep the records, they are left out of statistics for now. Importing the same notes later can restore that progress. Importing an account backup restores backup progress onto cards that have no study records on this device.
 
-## Sign out and clearing
+## Sign out and account deletion
 
-Signing out keeps local data by default. If you choose to clear this account’s local data, the collection, media, avatar, and study records on this device are deleted and cannot be undone.
+Signing out keeps local data by default. If you choose to clear this account’s local data, or delete the account from Profile, the collection, media, avatar, and study records on this device are deleted and cannot be undone.
 
 ## Accounts and devices
 

@@ -16,6 +16,7 @@ The current version includes:
 - Restoring the last account at launch, and returning to the sign-in page after sign-out
 - Creating an empty collection for a new account
 - Importing a deck package and merging it into the current account by note
+- Importing the bundled sample deck from Home or Options
 - Review, audio playback, daily limits, and study statistics
 - Deleting a deck, with a choice to keep or clear its study records
 - Importing or exporting the current account backup from Options
@@ -47,7 +48,7 @@ Application Support/Cijian/users/<account-key>/
 
 The account list lives in `Application Support/Cijian/account-index.json`. The last opened account name is kept in local preferences. If that account is still in the list at launch, the app opens it directly. Only signing out returns to the sign-in page.
 
-The sign-in page keeps the language switch. The top right of the sign-in page normally shows only the current appearance icon. Tapping it expands System, Light, and Dark horizontally. Tapping an icon shows that option’s name and applies the appearance immediately. Tapping elsewhere collapses the control back to the current appearance icon. Each account’s Options page can also choose the appearance. Changing appearance or language in Options keeps Options open and refreshes it. This choice stays on the device. If a deck package or backup import from Options fails, the reason is shown on the Options page or the import page. If there is no account yet, a text field stays in a fixed place. If accounts already exist, that same place becomes a drop-down that opens a wheel from the bottom. Accounts are ordered by the last time they were opened, with the most recent first. Next to it, the user can create an account or return from creating to the existing accounts. Signing out keeps data by default. After the user checks clear and confirms again, that account directory is deleted and removed from the list. Temporary files from importing a deck package, importing a backup, or exporting a backup are deleted when that action finishes. Opening the app also removes leftovers from the previous session.
+The sign-in page keeps the language switch. The top right of the sign-in page normally shows only the current appearance icon. Tapping it expands System, Light, and Dark horizontally. Tapping an icon shows that option’s name and applies the appearance immediately. Tapping elsewhere collapses the control back to the current appearance icon. Each account’s Options page can also choose the appearance. Changing appearance or language in Options keeps Options open and refreshes it. This choice stays on the device. If a deck package or backup import from Options fails, the reason is shown on the Options page or the import page. If there is no account yet, a text field stays in a fixed place. If accounts already exist, that same place becomes a drop-down that opens a wheel from the bottom. Accounts are ordered by the last time they were opened, with the most recent first. Next to it, the user can create an account or return from creating to the existing accounts. Sign Out is at the bottom of Profile and keeps data by default. After the user checks clear and confirms again, that account directory is deleted and removed from the list. Delete Account sits below Sign Out in red. Tapping it asks for confirmation, and the confirmation says the local data will be cleared and can't be undone. After confirmation it performs the same clearing. Temporary files from importing a deck package, importing a backup, or exporting a backup are deleted when that action finishes. Opening the app also removes leftovers from the previous session.
 
 ## How decks enter an account
 
@@ -78,13 +79,13 @@ Statistics filter by decks that are still being studied. Cards in the archive ar
 
 Study and statistics read and write only the local collection. The review queue, intervals, daily limits, card rendering, and audio playback do not depend on the network.
 
-The first time the collection is opened on a study day, that day’s plan is recorded from the daily limits at that moment. Changing the daily limits later affects later study days only. To study more on the current day, custom study raises today’s amount.
+A study day follows the device time zone and starts at 4:00 by default. Options can change that hour from 0:00 to 23:00. The first time the collection is opened on a study day, that day’s plan is recorded from the daily limits at that moment. Changing the daily limits later affects later study days only. To study more on the current day, custom study raises today’s amount. When the app returns to the foreground after the study day has changed, it creates the new day’s plan.
 
-The statistics pages can show every current deck, or one deck. Today, due cards, calendar, reviews, and card composition are calculated from the local card and review tables. Decks that were deleted with records kept do not appear in those results.
+The statistics pages can show every current deck, or one deck. Today, due cards, calendar, reviews, and card composition are calculated from the local card and review tables. The calendar groups reviews by study day, including review history imported with a deck package. Decks that were deleted with records kept do not appear in those results.
 
 ## Import and export
 
-Deck-package import and account backup are different: the first adds decks to the current collection, and the second moves a whole account.
+Deck-package import and account backup are different: the first adds decks to the current collection, and the second moves a whole account. Importing a deck package also copies that package’s review history into the current account. If a card already has study progress, its due day is aligned between the two collections’ study days.
 
 - Options exports only the current account. Import first lists the accounts in the backup. An account with the same name as the current account is selected by default. If there is no match, nothing is selected and import cannot start. The user can change the selection or select more than one account. Every selected account is merged into the current account
 - The sign-in page can select multiple accounts for export or import, and all accounts are selected by default. If the device already has an account with the same name, the backup merges into it instead of creating another copy. If the account is missing, it is created from the backup

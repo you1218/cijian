@@ -17,6 +17,7 @@ These documents are also available in the app. The sign-in page links to the pri
 
 - Create password-free local accounts to separate study data on this device
 - Import deck packages (`.apkg`) and merge them into the current account
+- Import the sample deck included in the app
 - Review with the existing order and intervals, and play card audio
 - Show study statistics, daily limits, and storage use
 - Delete a deck, and choose whether to clear its study records
@@ -55,7 +56,7 @@ Vendor/zstd/              zstd library used when reading compressed deck package
 
 ## License
 
-The app code is for personal study and use. `Vendor/zstd` comes from Facebook’s zstd and is used under its BSD license.
+Rights to the app code are reserved by the developer. `Vendor/zstd` comes from Meta’s zstd and is used under its BSD license. The license text is available in the app under Options > Open Source Licenses.
 
 ## Developer
 

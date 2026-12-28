@@ -15,10 +15,15 @@ final class AppModel: ObservableObject {
     @Published var collectionReady = false
     @Published var importReport: ImportReport?
     @Published var pendingImportURL: URL?
+    @Published var studyDayStamp = ""
 
     let collectionService = CollectionService()
 
     var canEditStudyLimits: Bool { !isBusy }
+
+    var sampleDeckURL: URL? {
+        Bundle.main.url(forResource: "SampleDeck", withExtension: "apkg")
+    }
 
     init() {
         collectionService.clearRuntimeCache()
@@ -87,9 +92,29 @@ final class AppModel: ObservableObject {
             let store = try collectionService.openCollection()
             defer { store.close() }
             decks = try store.decksForStudy()
+            let timing = try store.schedulerTiming()
+            studyDayStamp = "\(timing.today)-\(timing.rollover)-\(timing.nextDayAt)"
         } catch {
             errorText = error.localizedDescription
         }
+    }
+
+    func refreshForCurrentStudyDay() {
+        guard isLoggedIn else { return }
+        refreshDecks()
+    }
+
+    func nextDayStartHour() throws -> Int {
+        let store = try collectionService.openCollection()
+        defer { store.close() }
+        return store.rolloverHour()
+    }
+
+    func setNextDayStartHour(_ hour: Int) throws {
+        let store = try collectionService.openCollection()
+        defer { store.close() }
+        try store.setRolloverHour(hour)
+        refreshDecks()
     }
 
     func makeStudySession(deck: DeckSummary) throws -> StudySession {
@@ -172,6 +197,21 @@ final class AppModel: ObservableObject {
             collectionService.discardImportedCopy(url)
             return error.localizedDescription
         }
+    }
+
+    @discardableResult
+    func importSampleDeck() async -> String? {
+        guard let sampleDeckURL else {
+            return L10n.t("示例牌组还没有放进应用。", "The sample deck is not in the app yet.")
+        }
+        let tempURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cijian-sample-\(UUID().uuidString).apkg")
+        do {
+            try FileManager.default.copyItem(at: sampleDeckURL, to: tempURL)
+        } catch {
+            return error.localizedDescription
+        }
+        return await importPackage(from: tempURL)
     }
 
     func deleteDeck(_ deck: DeckSummary, clearRecords: Bool) -> String? {

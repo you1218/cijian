@@ -30,34 +30,35 @@ extension CollectionStore {
         let ids = try scopedDeckIDs(scope)
         let startDay: Int
         if let days = range.days {
-            startDay = max(0, clock.today - days + 1)
+            startDay = clock.today - days + 1
         } else {
             startDay = try firstStudyDay(clock: clock, deckIDs: ids)
         }
-        let startMS = range.days == nil ? 0 : dayStartMS(day: startDay, crt: clock.crt)
-        let endMS = dayStartMS(day: clock.today + 1, crt: clock.crt)
+        let startMS = range.days == nil ? 0 : try dayStartMS(day: startDay, clock: clock)
+        let endMS = try dayStartMS(day: clock.today + 1, clock: clock)
         var counts: [Int: Int] = [:]
         let filter = deckFilter(ids, column: "did")
         let rows = try db.query(
             """
-            select cast((id - ?) / 86400000 as integer) as day, count()
+            select id, count()
             from cards
             where id >= ? and id < ? \(filter.sql)
-            group by day
+            group by id
             """,
-            [.int(clock.crt * 1000), .int(startMS), .int(endMS)] + filter.args
+            [.int(startMS), .int(endMS)] + filter.args
         )
         var total = 0
         for row in rows {
-            let day = Int(row[0].int64)
+            let day = StudyDayClock.dayIndex(for: row[0].int64 / 1000, createdAt: clock.crt, rollover: clock.rollover)
             let count = Int(row[1].int64)
-            counts[day] = count
+            counts[day, default: 0] += count
             total += count
         }
         var points: [StatsDayPoint] = []
         var studyDays = 0
-        if startDay <= clock.today {
-            for day in startDay...clock.today {
+        let seriesStart = range.days == nil ? min(startDay, counts.keys.min() ?? startDay) : startDay
+        if seriesStart <= clock.today {
+            for day in seriesStart...clock.today {
                 let count = counts[day] ?? 0
                 if count > 0 { studyDays += 1 }
                 points.append(
@@ -313,22 +314,22 @@ extension CollectionStore {
         }
     }
 
-    private func dayStartMS(day: Int, crt: Int64) -> Int64 {
-        (crt + Int64(day) * 86_400) * 1000
+    private func dayStartMS(day: Int, clock: StatsClock) throws -> Int64 {
+        StudyDayClock.dayStart(day: day, createdAt: clock.crt, rollover: clock.rollover) * 1000
     }
 
     private func date(for day: Int, clock: StatsClock) -> Date {
-        Date(timeIntervalSince1970: TimeInterval(clock.crt + Int64(day) * 86_400 + Int64(clock.rollover) * 3_600))
+        StudyDayClock.displayDate(day: day, createdAt: clock.crt, rollover: clock.rollover)
     }
 
     private func rangeStartMS(clock: StatsClock, days: Int?, deckIDs: [Int64]?) throws -> Int64 {
         let start: Int
         if let days {
-            start = max(0, clock.today - days + 1)
+            start = clock.today - days + 1
         } else {
             start = try firstStudyDay(clock: clock, deckIDs: deckIDs)
         }
-        return dayStartMS(day: start, crt: clock.crt)
+        return try dayStartMS(day: start, clock: clock)
     }
 
     private func firstStudyDay(clock: StatsClock, deckIDs: [Int64]?) throws -> Int {
@@ -338,7 +339,7 @@ extension CollectionStore {
             filter.args
         )
         if first <= 0 { return clock.today }
-        return max(0, Int((first / 1000 - clock.crt) / 86_400))
+        return StudyDayClock.dayIndex(for: first / 1000, createdAt: clock.crt, rollover: clock.rollover)
     }
 
     private func deckFilter(_ ids: [Int64]?, column: String) -> (sql: String, args: [SQLiteValue]) {
@@ -358,7 +359,7 @@ extension CollectionStore {
     }
 
     private func statsToday(clock: StatsClock, deckIDs: [Int64]?) throws -> StatsToday {
-        let start = dayStartMS(day: clock.today, crt: clock.crt)
+        let start = try dayStartMS(day: clock.today, clock: clock)
         let filter = revlogFilter(deckIDs)
         let row = try db.query(
             """
@@ -394,41 +395,52 @@ extension CollectionStore {
     private func statsDailySeries(clock: StatsClock, deckIDs: [Int64]?, days: Int?) throws -> StatsSeriesSummary {
         let startDay: Int
         if let days {
-            startDay = max(0, clock.today - days + 1)
+            startDay = clock.today - days + 1
         } else {
             startDay = try firstStudyDay(clock: clock, deckIDs: deckIDs)
         }
-        let startMS = dayStartMS(day: startDay, crt: clock.crt)
+        let startMS = try dayStartMS(day: startDay, clock: clock)
         let filter = revlogFilter(deckIDs)
         let rows = try db.query(
             """
-            select cast((revlog.id / 1000 - ?) / 86400 as integer) as day,
-                   count(),
-                   count(distinct revlog.cid),
-                   coalesce(sum(revlog.time), 0),
-                   coalesce(sum(case when revlog.type = 0 then 1 else 0 end), 0),
-                   coalesce(sum(case when revlog.type = 1 then 1 else 0 end), 0),
-                   coalesce(sum(case when revlog.type = 2 then 1 else 0 end), 0),
-                   coalesce(sum(case when revlog.type = 3 then 1 else 0 end), 0)
+            select revlog.id, revlog.cid, revlog.time, revlog.type
             from revlog \(filter.join)
             where revlog.id >= ? and revlog.type between 0 and 3 \(filter.sql)
-            group by day
             """,
-            [.int(clock.crt), .int(startMS)] + filter.args
+            [.int(startMS)] + filter.args
         )
-        var map: [Int: StatsDayPoint] = [:]
+        var reviewCounts: [Int: Int] = [:]
+        var cardSets: [Int: Set<Int64>] = [:]
+        var milliseconds: [Int: Int] = [:]
+        var learnCounts: [Int: Int] = [:]
+        var reviewTypeCounts: [Int: Int] = [:]
+        var relearnCounts: [Int: Int] = [:]
+        var filteredCounts: [Int: Int] = [:]
         for row in rows {
-            let day = Int(row[0].int64)
+            let day = StudyDayClock.dayIndex(for: row[0].int64 / 1000, createdAt: clock.crt, rollover: clock.rollover)
+            reviewCounts[day, default: 0] += 1
+            cardSets[day, default: []].insert(row[1].int64)
+            milliseconds[day, default: 0] += Int(row[2].int64)
+            switch Int(row[3].int64) {
+            case 0: learnCounts[day, default: 0] += 1
+            case 1: reviewTypeCounts[day, default: 0] += 1
+            case 2: relearnCounts[day, default: 0] += 1
+            case 3: filteredCounts[day, default: 0] += 1
+            default: break
+            }
+        }
+        var map: [Int: StatsDayPoint] = [:]
+        for day in reviewCounts.keys {
             map[day] = StatsDayPoint(
                 day: day,
                 date: date(for: day, clock: clock),
-                reviews: Int(row[1].int64),
-                cards: Int(row[2].int64),
-                milliseconds: Int(row[3].int64),
-                learn: Int(row[4].int64),
-                review: Int(row[5].int64),
-                relearn: Int(row[6].int64),
-                filtered: Int(row[7].int64)
+                reviews: reviewCounts[day] ?? 0,
+                cards: cardSets[day]?.count ?? 0,
+                milliseconds: milliseconds[day] ?? 0,
+                learn: learnCounts[day] ?? 0,
+                review: reviewTypeCounts[day] ?? 0,
+                relearn: relearnCounts[day] ?? 0,
+                filtered: filteredCounts[day] ?? 0
             )
         }
         var points: [StatsDayPoint] = []
@@ -532,7 +544,7 @@ extension CollectionStore {
     }
 
     private func statsRecentDecks(clock: StatsClock) throws -> [StatsRecentDeck] {
-        let startMS = dayStartMS(day: max(0, clock.today - 30), crt: clock.crt)
+        let startMS = try dayStartMS(day: clock.today - 30, clock: clock)
         let rows = try db.query(
             """
             select cards.did, decks.name, max(revlog.id)
@@ -562,8 +574,8 @@ extension CollectionStore {
         endDay: Int,
         maturity: StatsMaturityFilter
     ) throws -> StatsRetentionRow {
-        let startMS = dayStartMS(day: max(0, startDay), crt: clock.crt)
-        let endMS = dayStartMS(day: endDay + 1, crt: clock.crt)
+        let startMS = try dayStartMS(day: startDay, clock: clock)
+        let endMS = try dayStartMS(day: endDay + 1, clock: clock)
         let filter = revlogFilter(deckIDs)
         func rate(extra: String) throws -> (Double?, Int) {
             let row = try db.query(

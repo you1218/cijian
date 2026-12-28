@@ -1,0 +1,6 @@
+这份 `sample.apkg` 是开发者自制的示例牌组。
+
+应用内使用的副本是：
+/Users/wangyou/Workspaces/Xcode/cijian/Cijian/Cijian/SampleDeck.apkg
+
+提交审核时，也可以把这里的 `sample.apkg` 作为附件上传。

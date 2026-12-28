@@ -20,11 +20,13 @@ extension CollectionStore {
         try begin()
         do {
             var report = ImportReport()
+            let sourceToday = try source.schedulerTiming().today
+            let localToday = try schedulerTiming().today
             let notetypeMap = try mergeNotetypes(from: source)
             let configMap = try mergeDeckConfigs(from: source)
             let deckMap = try mergeDecks(from: source, configMap: configMap)
-            try mergeNotesAndCards(from: source, notetypeMap: notetypeMap, deckMap: deckMap, report: &report)
-            try restoreStudyRecords(from: source)
+            try mergeNotesAndCards(from: source, notetypeMap: notetypeMap, deckMap: deckMap, dayOffset: localToday - sourceToday, report: &report)
+            try restoreStudyRecords(from: source, dayOffset: localToday - sourceToday)
             try commit()
             report.mediaFiles = try writeMedia(mediaFiles, to: mediaFolder)
             return report
@@ -158,6 +160,7 @@ extension CollectionStore {
         from source: CollectionStore,
         notetypeMap: [Int64: Int64],
         deckMap: [Int64: Int64],
+        dayOffset: Int,
         report: inout ImportReport
     ) throws {
         let archiveID = try archiveDeckID()
@@ -181,7 +184,7 @@ extension CollectionStore {
                 } else {
                     report.updatedNotes += 1
                 }
-                try ensureCards(for: localNoteID, source: source, sourceNoteID: sourceNoteID, deckMap: deckMap)
+                try ensureCards(for: localNoteID, source: source, sourceNoteID: sourceNoteID, deckMap: deckMap, dayOffset: dayOffset)
                 continue
             }
             var targetNoteID = sourceNoteID
@@ -196,12 +199,12 @@ extension CollectionStore {
                     .int(note[7].int64), .int(note[8].int64), .text(note[9].string)
                 ]
             )
-            try insertCards(for: targetNoteID, source: source, sourceNoteID: sourceNoteID, deckMap: deckMap)
+            try insertCards(for: targetNoteID, source: source, sourceNoteID: sourceNoteID, deckMap: deckMap, dayOffset: dayOffset)
             report.addedNotes += 1
         }
     }
 
-    private func restoreStudyRecords(from source: CollectionStore) throws {
+    private func restoreStudyRecords(from source: CollectionStore, dayOffset: Int) throws {
         for note in try source.db.query("select id, guid from notes") {
             let sourceNoteID = note[0].int64
             guard let localNote = try db.query("select id from notes where guid = ?", [.text(note[1].string)]).first else { continue }
@@ -221,15 +224,16 @@ extension CollectionStore {
                 let sourceHasStudy = card[8].int64 > 0 || sourceReviews > 0
                 let localHasStudy = localCard[1].int64 > 0 || localReviews > 0
                 if !localHasStudy && sourceHasStudy {
+                    let remapped = remappedImportedCard(card, dayOffset: dayOffset)
                     try db.run(
                         """
                         update cards set type = ?, queue = ?, due = ?, ivl = ?, factor = ?, reps = ?, lapses = ?, left = ?, odue = ?, odid = ?, flags = ?, data = ?, mod = ?
                         where id = ?
                         """,
                         [
-                            .int(card[3].int64), .int(card[4].int64), .int(card[5].int64), .int(card[6].int64),
-                            .int(card[7].int64), .int(card[8].int64), .int(card[9].int64), .int(card[10].int64),
-                            .int(card[11].int64), .int(card[12].int64), .int(card[13].int64), .text(card[14].string),
+                            .int(remapped[3].int64), .int(remapped[4].int64), .int(remapped[5].int64), .int(remapped[6].int64),
+                            .int(remapped[7].int64), .int(remapped[8].int64), .int(remapped[9].int64), .int(remapped[10].int64),
+                            .int(remapped[11].int64), .int(remapped[12].int64), .int(remapped[13].int64), .text(remapped[14].string),
                             .int(Int64(Date().timeIntervalSince1970)), .int(localCardID)
                         ]
                     )
@@ -316,43 +320,61 @@ extension CollectionStore {
         for noteID: Int64,
         source: CollectionStore,
         sourceNoteID: Int64,
-        deckMap: [Int64: Int64]
+        deckMap: [Int64: Int64],
+        dayOffset: Int
     ) throws {
         let existingOrds = Set(try db.query("select ord from cards where nid = ?", [.int(noteID)]).map { $0[0].int64 })
         for card in try source.db.query(
             "select id, did, ord, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data from cards where nid = ?",
             [.int(sourceNoteID)]
         ) where !existingOrds.contains(card[2].int64) {
-            try insertCard(card, noteID: noteID, deckMap: deckMap)
+            try insertCard(card, noteID: noteID, deckMap: deckMap, dayOffset: dayOffset)
         }
     }
 
-    private func insertCards(for noteID: Int64, source: CollectionStore, sourceNoteID: Int64, deckMap: [Int64: Int64]) throws {
+    private func insertCards(for noteID: Int64, source: CollectionStore, sourceNoteID: Int64, deckMap: [Int64: Int64], dayOffset: Int) throws {
         for card in try source.db.query(
             "select id, did, ord, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data from cards where nid = ?",
             [.int(sourceNoteID)]
         ) {
-            try insertCard(card, noteID: noteID, deckMap: deckMap)
+            try insertCard(card, noteID: noteID, deckMap: deckMap, dayOffset: dayOffset)
         }
     }
 
-    private func insertCard(_ card: [SQLiteValue], noteID: Int64, deckMap: [Int64: Int64]) throws {
+    /// Review and day-learning due values are day numbers in the source collection.
+    /// Shift them so the same cards stay due on the same study day after import.
+    private func remappedImportedCard(_ card: [SQLiteValue], dayOffset: Int) -> [SQLiteValue] {
+        var copy = card
+        let queue = card[4].int64
+        let type = card[3].int64
+        let dayBased = queue == 2 || queue == 3 || ((queue == -2 || queue == -3) && (type == 2 || type == 3))
+        if dayBased {
+            copy[5] = .int(card[5].int64 + Int64(dayOffset))
+        }
+        if card[12].int64 != 0, type == 2 || type == 3 {
+            copy[11] = .int(card[11].int64 + Int64(dayOffset))
+        }
+        return copy
+    }
+
+    private func insertCard(_ card: [SQLiteValue], noteID: Int64, deckMap: [Int64: Int64], dayOffset: Int) throws {
         var cardID = card[0].int64
         if try db.scalarInt("select exists(select 1 from cards where id = ?)", [.int(cardID)]) == 1 {
             cardID = try nextID(table: "cards")
         }
         let deckID = deckMap[card[1].int64] ?? 1
         let now = Int64(Date().timeIntervalSince1970)
+        let remapped = remappedImportedCard(card, dayOffset: dayOffset)
         try db.run(
             """
             insert into cards (id, nid, did, ord, mod, usn, type, queue, due, ivl, factor, reps, lapses, left, odue, odid, flags, data)
             values (?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             [
-                .int(cardID), .int(noteID), .int(deckID), .int(card[2].int64), .int(now),
-                .int(card[3].int64), .int(card[4].int64), .int(card[5].int64), .int(card[6].int64),
-                .int(card[7].int64), .int(card[8].int64), .int(card[9].int64), .int(card[10].int64),
-                .int(card[11].int64), .int(card[12].int64), .int(card[13].int64), .text(card[14].string)
+                .int(cardID), .int(noteID), .int(deckID), .int(remapped[2].int64), .int(now),
+                .int(remapped[3].int64), .int(remapped[4].int64), .int(remapped[5].int64), .int(remapped[6].int64),
+                .int(remapped[7].int64), .int(remapped[8].int64), .int(remapped[9].int64), .int(remapped[10].int64),
+                .int(remapped[11].int64), .int(remapped[12].int64), .int(remapped[13].int64), .text(remapped[14].string)
             ]
         )
     }

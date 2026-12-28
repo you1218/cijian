@@ -35,10 +35,12 @@ struct DocumentView: View {
     let document: AppDocument
 
     var body: some View {
+        let loaded = loadDocument()
+        let lines = loaded.text.components(separatedBy: .newlines)
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                ForEach(Array(documentLines.enumerated()), id: \.offset) { _, line in
-                    documentLine(line)
+                ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                    documentLine(line, directory: loaded.directory)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -50,7 +52,7 @@ struct DocumentView: View {
         .id(language.language)
     }
 
-    private var loadedDocument: (text: String, directory: URL?) {
+    private func loadDocument() -> (text: String, directory: URL?) {
         let url = Bundle.main.url(
             forResource: document.resourceName,
             withExtension: "md",
@@ -62,12 +64,8 @@ struct DocumentView: View {
         return (text, url.deletingLastPathComponent())
     }
 
-    private var documentLines: [String] {
-        loadedDocument.text.components(separatedBy: .newlines)
-    }
-
     @ViewBuilder
-    private func documentLine(_ line: String) -> some View {
+    private func documentLine(_ line: String, directory: URL?) -> some View {
         if line.hasPrefix("# ") {
             Text(String(line.dropFirst(2)))
                 .font(.title2.weight(.bold))
@@ -76,7 +74,7 @@ struct DocumentView: View {
             Text(String(line.dropFirst(3)))
                 .font(.headline)
                 .padding(.top, 8)
-        } else if let image = documentImage(from: line) {
+        } else if let image = documentImage(from: line, directory: directory) {
             documentImageView(image)
         } else if line.hasPrefix("- ") {
             Text("• \(line.dropFirst(2))")
@@ -92,7 +90,7 @@ struct DocumentView: View {
         }
     }
 
-    private func documentImage(from line: String) -> (alt: String, image: UIImage)? {
+    private func documentImage(from line: String, directory: URL?) -> (alt: String, image: UIImage)? {
         guard let match = line.range(of: #"^!\[([^\]]*)\]\(([^)]+)\)$"#, options: .regularExpression) else {
             return nil
         }
@@ -107,7 +105,7 @@ struct DocumentView: View {
         let alt = String(body[altStart..<altEnd])
         let relativePath = String(body[pathStart..<pathEnd])
         guard !relativePath.contains(".."),
-              let directory = loadedDocument.directory else {
+              let directory else {
             return nil
         }
         let imageURL = directory.appendingPathComponent(relativePath)

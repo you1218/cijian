@@ -32,7 +32,7 @@ A new account starts with no decks to study. After you import a deck package fro
 
 ## Import a deck package
 
-In Options, tap Import deck package and choose an `.apkg` file. You can also open that file with CIJIAN from the Files app. If the import fails, the reason is shown on the Options page.
+In Options, tap Import deck package and choose an `.apkg` file. You can also open that file with CIJIAN from the Files app. If the import fails, the reason is shown on the Options page. Home and Options can also import the sample deck included in the app.
 
 Importing applies only to the current account:
 
@@ -56,7 +56,7 @@ The deck page shows new, learning, and due counts, today’s study, and the card
 - If nothing is due today, the button says there are no cards due today
 - Tap the deck name to see the card breakdown
 - Tap today’s study card to open statistics for that deck
-- Custom study can raise today’s new-card or review limit. Today’s plan is fixed the first time you open the app that day, using the limits at that moment. Changing the daily limits later does not change today’s amounts
+- Custom study can raise today’s new-card or review limit. The plan for a study day is fixed the first time you open the app that day, using the limits at that moment. Changing the daily limits later does not change today’s amounts. A study day starts at 4:00 by default, and you can change that time in Options
 - You can delete this deck
 
 ## Review
@@ -91,11 +91,12 @@ In Options you can:
 ![Options](images/settings.png)
 
 - See the current daily new-card and review limits for all decks, then open settings to change every deck or one deck. A change starts on the next study day. Today’s plan stays the same. To study more today, use custom study
+- Set when the next study day starts. The default is 4:00. Tap it to open a wheel from the bottom and scroll to choose. After that time, a new study day begins and that day’s plan is created
 - Import a deck package
 - Import or export a backup of the current account
 - See storage used by the collection, media, avatar, and temporary files, and clear leftover files from imports or backups. Opening the app again also removes those leftovers
-- Switch between 简体中文 and English. Options stays open and changes to the new language
-- Choose Light, Dark, or System. Options refreshes with the new appearance
+- Switch between 简体中文 and English. Tap it to open a wheel from the bottom. Options stays open and changes to the new language
+- Choose Light, Dark, or System. Tap it to open a wheel from the bottom. Options refreshes with the new appearance
 - See the version, developer Alex, contact email, user guide, privacy notice, and terms of use
 
 ![Study limits](images/limits.png)
@@ -109,11 +110,12 @@ Profile shows the avatar, account, today’s study, and the calendar.
 - Tap the avatar to choose a preset or a photo from the library
 - Tap today’s study card to open statistics for all decks
 - Tap a day on the calendar to see that day’s records
-- Sign Out in the top right asks for confirmation first
+- Sign Out at the bottom of the page asks for confirmation first
+- Delete Account sits below Sign Out in red. Tapping it asks for confirmation and explains that deletion clears this device’s data and can’t be undone
 
 ![Confirm sign out](images/logout.png)
 
-After signing out, you need to open an account again. This account’s local data stays by default. If you turn on Clear this account’s local data, the app asks once more. Clearing removes the account from the list on this device.
+After signing out, you need to open an account again. This account’s local data stays by default. If you turn on Clear this account’s local data, the app asks once more. Clearing removes the account from the list on this device. Delete Account also asks for confirmation, then clears that account’s data on this device and removes it from the list.
 
 ## Statistics
 

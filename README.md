@@ -17,6 +17,7 @@ English readers can start with the [English README](README.en.md).
 
 - 创建无密码的本地账号，用来分开这台设备上的学习数据
 - 导入词笺包（`.apkg`），把牌组合并进当前账号
+- 导入应用内自带的示例牌组
 - 按既有顺序和间隔复习，并播放卡片音频
 - 查看学习统计、每日上限和存储占用
 - 删除牌组，并可选择是否同时清除学习记录
@@ -55,7 +56,7 @@ Vendor/zstd/              读取压缩词笺包时使用的 zstd 解压库
 
 ## 许可
 
-应用代码供个人学习和自用。`Vendor/zstd` 来自 Facebook 的 zstd，按其 BSD 许可使用。
+应用代码的使用权由开发者保留。`Vendor/zstd` 来自 Meta 的 zstd，按其 BSD 许可使用。应用内「选项 > 开源许可」可以查看这份许可文本。
 
 ## 开发者
 

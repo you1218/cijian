@@ -7,6 +7,7 @@ struct ProfileView: View {
     @State private var pickingAvatar = false
     @State private var confirmingLogout = false
     @State private var confirmingClear = false
+    @State private var confirmingDeleteAccount = false
     @State private var clearAccountData = false
     @State private var dashboard: StatsDashboard?
     @State private var selectedDay: StatsDayPoint?
@@ -46,6 +47,7 @@ struct ProfileView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 24)
                         }
+                        accountActions
                     }
                 }
                 .padding(16)
@@ -63,12 +65,6 @@ struct ProfileView: View {
                             .font(.system(size: 15, weight: .regular))
                     }
                     .accessibilityLabel(L10n.t("返回主页", "Back to home"))
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(L10n.t("登出", "Sign Out")) {
-                        clearAccountData = false
-                        confirmingLogout = true
-                    }
                 }
             }
             .sheet(isPresented: $pickingAvatar) {
@@ -88,11 +84,24 @@ struct ProfileView: View {
             .onAppear(perform: reload)
             .onChange(of: model.decks.count) { _, _ in reload() }
             .onChange(of: model.collectionReady) { _, _ in reload() }
+            .onChange(of: model.studyDayStamp) { _, _ in reload() }
         }
         .overlay {
             if confirmingLogout {
                 logoutConfirmOverlay
             }
+        }
+        .alert(L10n.t("注销这个账号？", "Delete this account?"), isPresented: $confirmingDeleteAccount) {
+            Button(L10n.t("注销账号", "Delete Account"), role: .destructive) {
+                model.logout(clearAccountData: true)
+                dismiss()
+            }
+            Button(L10n.t("取消", "Cancel"), role: .cancel) {}
+        } message: {
+            Text(L10n.t(
+                "注销后，这台设备上这个账号的词库、媒体、头像和学习记录都会被清除，并且不能撤销。其他账号和界面语言不受影响。",
+                "After deletion, this account's decks, media, avatar, and study records on this device are cleared and can't be restored. Other accounts and the language setting stay."
+            ))
         }
         .alert(L10n.t("清除本账号的本地数据？", "Clear this account's local data?"), isPresented: $confirmingClear) {
             Button(L10n.t("确认清除", "Clear"), role: .destructive) {
@@ -116,11 +125,11 @@ struct ProfileView: View {
                 }
 
             VStack(alignment: .leading, spacing: 16) {
-                Text(L10n.t("确认登出？", "Confirm sign out?"))
+                Text(L10n.t("确认退出登录？", "Confirm sign out?"))
                     .font(.headline)
                     .frame(maxWidth: .infinity)
 
-                Text(L10n.t("登出后需要重新登录。本账号的本地数据会留在这台设备上，其他账号看不到。", "You'll need to sign in again. This account's local data stays on this device, and other accounts cannot see it."))
+                Text(L10n.t("退出登录后需要重新进入账号。本账号的本地数据会留在这台设备上，其他账号看不到。", "You'll need to sign in again. This account's local data stays on this device, and other accounts cannot see it."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -151,7 +160,7 @@ struct ProfileView: View {
                         confirmingLogout = false
                         dismiss()
                     } label: {
-                        Text(clearAccountData ? L10n.t("清除并登出", "Clear and Sign Out") : L10n.t("登出", "Sign Out"))
+                        Text(clearAccountData ? L10n.t("清除并退出登录", "Clear and Sign Out") : L10n.t("退出登录", "Sign Out"))
                             .font(.body.weight(.semibold))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 6)
@@ -176,6 +185,35 @@ struct ProfileView: View {
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .padding(.horizontal, 28)
         }
+    }
+
+    private var accountActions: some View {
+        VStack(spacing: 14) {
+            Button {
+                clearAccountData = false
+                confirmingLogout = true
+            } label: {
+                Text(L10n.t("退出登录", "Sign Out"))
+                    .font(.body.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .glassActionButton()
+
+            Button(role: .destructive) {
+                confirmingDeleteAccount = true
+            } label: {
+                Text(L10n.t("注销账号", "Delete Account"))
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.red)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(Color.red.opacity(0.12), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(L10n.t("危险操作，点按后会先确认", "Dangerous action. Confirmation comes first"))
+        }
+        .padding(.top, 12)
     }
 
     private var profileHeader: some View {

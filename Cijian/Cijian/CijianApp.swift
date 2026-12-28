@@ -25,6 +25,7 @@ struct CijianApp: App {
             .onAppear { appearance.applyToWindows() }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                 appearance.refreshResolvedScheme()
+                model.refreshForCurrentStudyDay()
             }
             .onOpenURL { url in
                 model.handleIncomingFile(url)

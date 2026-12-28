@@ -143,7 +143,7 @@ final class CollectionStore {
         let ids = try childDeckIDs(deckID: deckID, deckName: deckName)
         guard !ids.isEmpty else { return 0 }
         let placeholders = ids.map { _ in "?" }.joined(separator: ",")
-        let dayStartMS = (try collectionCreatedAt() + Int64(timing.today) * 86_400) * 1000
+        let dayStartMS = try studyDayStartMS(day: timing.today)
         return Int(
             try db.scalarInt(
                 "select count(distinct revlog.cid) from revlog join cards on cards.id = revlog.cid where cards.did in (\(placeholders)) and revlog.id >= ?",
@@ -200,7 +200,7 @@ final class CollectionStore {
         let limits = (try? limits(for: card.deckID)) ?? DeckLimits()
         var copy = card
         let now = Int64(Date().timeIntervalSince1970)
-        let timing = (try? schedulerTiming()) ?? SchedulerTiming(now: now, today: 0, rollover: 4, learnCutoff: now + 1200, nextDayAt: now + 86_400, learnAhead: 1200)
+        let timing = (try? schedulerTiming()) ?? SchedulerTiming(now: now, today: 0, rollover: StudyDayClock.defaultRollover, learnCutoff: now + 1200, nextDayAt: StudyDayClock.nextDayAt(now: now, rollover: StudyDayClock.defaultRollover), learnAhead: 1200)
         applyAnswer(&copy, rating: rating, limits: limits, timing: timing, fuzz: true)
         let collapse = Int((try? configNumber("collapseTime")) ?? 1200)
         if copy.queue == 1 {
@@ -231,15 +231,31 @@ final class CollectionStore {
 
     func schedulerTiming() throws -> SchedulerTiming {
         let createdAt = try collectionCreatedAt()
-        let rollover = Int((try? configNumber("rollover")) ?? 4)
+        let rollover = rolloverHour()
         let now = Int64(Date().timeIntervalSince1970)
-        let shiftedNow = now - Int64(rollover * 3600)
-        let shiftedCrt = createdAt - Int64(rollover * 3600)
-        let today = max(0, Int((shiftedNow - shiftedCrt) / 86_400))
+        let today = StudyDayClock.todayIndex(now: now, createdAt: createdAt, rollover: rollover)
         // Learning cards due within the learn-ahead window are counted, default 20 minutes.
         let learnAhead = Int64((try? configNumber("collapseTime")) ?? 1200)
-        let nextDayAt = createdAt + Int64(today + 1) * 86_400
+        let nextDayAt = StudyDayClock.nextDayAt(now: now, rollover: rollover)
         return SchedulerTiming(now: now, today: today, rollover: rollover, learnCutoff: now + learnAhead, nextDayAt: nextDayAt, learnAhead: learnAhead)
+    }
+
+    func rolloverHour() -> Int {
+        let stored = Int((try? configNumber("rollover")) ?? Double(StudyDayClock.defaultRollover))
+        return StudyDayClock.clampedRollover(stored)
+    }
+
+    func setRolloverHour(_ hour: Int) throws {
+        try setConfigNumber("rollover", value: StudyDayClock.clampedRollover(hour))
+    }
+
+    func studyDayStartMS(day: Int) throws -> Int64 {
+        let createdAt = try collectionCreatedAt()
+        return StudyDayClock.dayStart(day: day, createdAt: createdAt, rollover: rolloverHour()) * 1000
+    }
+
+    func studyDayIndex(for timestamp: Int64) throws -> Int {
+        StudyDayClock.dayIndex(for: timestamp, createdAt: try collectionCreatedAt(), rollover: rolloverHour())
     }
 
     func configNumber(_ key: String) throws -> Double? {
@@ -247,6 +263,23 @@ final class CollectionStore {
             return nil
         }
         return Double(text.trimmingCharacters(in: CharacterSet(charactersIn: "\"")))
+    }
+
+    func setConfigNumber(_ key: String, value: Int) throws {
+        let data = try JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed])
+        let now = Int64(Date().timeIntervalSince1970)
+        if try db.scalarInt("select exists(select 1 from config where key = ?)", [.text(key)]) == 1 {
+            try db.run(
+                "update config set val = ?, mtime_secs = ?, usn = -1 where key = ?",
+                [.blob(data), .int(now), .text(key)]
+            )
+        } else {
+            try db.run(
+                "insert into config (key, usn, mtime_secs, val) values (?, -1, ?, ?)",
+                [.text(key), .int(now), .blob(data)]
+            )
+        }
+        try db.run("update col set mod = ?", [.int(now * 1000)])
     }
 
     func configBool(_ key: String) throws -> Bool? {
@@ -389,7 +422,7 @@ final class CollectionStore {
         guard !ids.isEmpty else { return (0, 0) }
         let placeholders = ids.map { _ in "?" }.joined(separator: ",")
         let args = ids.map { SQLiteValue.int($0) }
-        let dayStartMS = (try collectionCreatedAt() + Int64(today) * 86_400) * 1000
+        let dayStartMS = try studyDayStartMS(day: today)
         let newStudied = Int(try db.scalarInt(
             """
             select count() from cards c

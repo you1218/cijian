@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 struct SettingsView: View {
@@ -22,6 +23,9 @@ struct SettingsView: View {
     @State private var selectedBackupAccounts: Set<String> = []
     @State private var pendingBackupURL: URL?
     @State private var importSheetError: String?
+    @State private var nextDayStartHour = 4
+    @State private var activeWheel: SettingsWheel?
+    @State private var wheelSelection = ""
 
     var body: some View {
         NavigationStack {
@@ -62,6 +66,16 @@ struct SettingsView: View {
                         showingImporter = true
                     }
                     .disabled(model.isBusy)
+                    if model.sampleDeckURL != nil {
+                        Button(L10n.t("导入示例牌组", "Import sample deck")) {
+                            Task {
+                                if let error = await model.importSampleDeck() {
+                                    errorText = error
+                                }
+                            }
+                        }
+                        .disabled(model.isBusy)
+                    }
                     Button(L10n.t("导入当前账号备份", "Import backup for this account")) {
                         pendingImport = .backup
                         showingImporter = true
@@ -106,26 +120,41 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Picker(L10n.t("语言", "Language"), selection: Binding(
-                        get: { language.language },
-                        set: { language.select($0) }
-                    )) {
-                        ForEach(AppLanguage.allCases) { item in
-                            Text(item.nativeName).tag(item)
-                        }
+                    settingsChoiceRow(
+                        title: L10n.t("下一天开始于", "Next day starts at"),
+                        value: hourText(nextDayStartHour)
+                    ) {
+                        openWheel(.hour, selection: hourText(nextDayStartHour))
+                    }
+                    .disabled(!model.collectionReady || model.isBusy)
+                } header: {
+                    HStack(spacing: 6) {
+                        Text(L10n.t("学习日", "Study day"))
+                        StatsHintButton(
+                            title: L10n.t("下一天开始于", "Next day starts at"),
+                            message: L10n.t("过了这个时间，才会进入下一个学习日，并按当天上限生成新的计划。默认是凌晨 4:00。如果经常学到很晚，可以改成你通常已经睡着的时间。", "After this time, the next study day begins and a new plan is made from that day's limits. The default is 4:00. If you often study late, set this to a time when you are usually asleep.")
+                        )
+                        Spacer()
+                    }
+                }
+
+                Section {
+                    settingsChoiceRow(
+                        title: L10n.t("语言", "Language"),
+                        value: language.language.nativeName
+                    ) {
+                        openWheel(.language, selection: language.language.nativeName)
                     }
                 } header: {
                     Text(L10n.t("语言", "Language"))
                 }
 
                 Section {
-                    Picker(L10n.t("外观", "Appearance"), selection: Binding(
-                        get: { appearance.appearance },
-                        set: { appearance.select($0) }
-                    )) {
-                        ForEach(AppAppearance.allCases) { item in
-                            Text(item.title).tag(item)
-                        }
+                    settingsChoiceRow(
+                        title: L10n.t("外观", "Appearance"),
+                        value: appearance.appearance.title
+                    ) {
+                        openWheel(.appearance, selection: appearance.appearance.title)
                     }
                 } header: {
                     Text(L10n.t("外观", "Appearance"))
@@ -148,8 +177,15 @@ struct SettingsView: View {
                     NavigationLink(L10n.t("使用须知", "Terms of Use")) {
                         DocumentView(document: .terms)
                     }
+                    NavigationLink(L10n.t("开源许可", "Open Source Licenses")) {
+                        ThirdPartyNoticeView()
+                    }
                 }
 
+            }
+            .onAppear(perform: loadNextDayStartHour)
+            .sheet(item: $activeWheel) { wheel in
+                settingsWheelSheet(wheel)
             }
             .navigationTitle(L10n.t("选项", "Options"))
             .navigationBarTitleDisplayMode(.inline)
@@ -296,6 +332,97 @@ struct SettingsView: View {
         .presentationDetents([.medium, .large])
     }
 
+    private func settingsChoiceRow(title: String, value: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text(value)
+                    .foregroundStyle(.secondary)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .foregroundStyle(.primary)
+        .accessibilityLabel(title)
+        .accessibilityValue(value)
+    }
+
+    private func openWheel(_ wheel: SettingsWheel, selection: String) {
+        wheelSelection = selection
+        activeWheel = wheel
+    }
+
+    private func settingsWheelSheet(_ wheel: SettingsWheel) -> some View {
+        let options = wheelOptions(wheel)
+        return WheelSheet(
+            title: wheel.title,
+            onCancel: { activeWheel = nil },
+            onDone: {
+                applyWheel(wheel)
+                activeWheel = nil
+            }
+        ) {
+            NameWheelPicker(names: options, selection: $wheelSelection)
+        }
+        .onAppear {
+            if !options.contains(wheelSelection) {
+                wheelSelection = options.first ?? ""
+            }
+        }
+    }
+
+    private func wheelOptions(_ wheel: SettingsWheel) -> [String] {
+        switch wheel {
+        case .hour:
+            return (0..<24).map(hourText)
+        case .language:
+            return AppLanguage.allCases.map(\.nativeName)
+        case .appearance:
+            return AppAppearance.allCases.map(\.title)
+        }
+    }
+
+    private func applyWheel(_ wheel: SettingsWheel) {
+        switch wheel {
+        case .hour:
+            if let hour = (0..<24).first(where: { hourText($0) == wheelSelection }) {
+                nextDayStartHour = hour
+                saveNextDayStartHour(hour)
+            }
+        case .language:
+            if let item = AppLanguage.allCases.first(where: { $0.nativeName == wheelSelection }) {
+                language.select(item)
+            }
+        case .appearance:
+            if let item = AppAppearance.allCases.first(where: { $0.title == wheelSelection }) {
+                appearance.select(item)
+            }
+        }
+    }
+
+    private func hourText(_ hour: Int) -> String {
+        String(format: "%d:00", hour)
+    }
+
+    private func loadNextDayStartHour() {
+        if let hour = try? model.nextDayStartHour() {
+            nextDayStartHour = hour
+        }
+    }
+
+    private func saveNextDayStartHour(_ hour: Int) {
+        do {
+            if try model.nextDayStartHour() == hour { return }
+            try model.setNextDayStartHour(hour)
+            errorText = nil
+        } catch {
+            errorText = error.localizedDescription
+            loadNextDayStartHour()
+        }
+    }
+
     private func handleBackupImport(_ result: Result<URL, Error>) {
         switch result {
         case .success(let url):
@@ -396,6 +523,44 @@ struct SettingsView: View {
 private enum PendingImport {
     case package
     case backup
+}
+
+private struct ThirdPartyNoticeView: View {
+    var body: some View {
+        ScrollView {
+            Text(licenseText)
+                .font(.footnote.monospaced())
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
+        }
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle(L10n.t("开源许可", "Open Source Licenses"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var licenseText: String {
+        guard let url = Bundle.main.url(forResource: "zstd-LICENSE", withExtension: "txt"),
+              let text = try? String(contentsOf: url, encoding: .utf8) else {
+            return L10n.t("许可文本暂时打不开。", "The license text can't be opened right now.")
+        }
+        return "zstd\n\n\(text)"
+    }
+}
+
+private enum SettingsWheel: String, Identifiable {
+    case hour
+    case language
+    case appearance
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .hour: return L10n.t("下一天开始于", "Next day starts at")
+        case .language: return L10n.t("语言", "Language")
+        case .appearance: return L10n.t("外观", "Appearance")
+        }
+    }
 }
 
 private struct DeckLimitSettingsView: View {

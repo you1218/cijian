@@ -13,11 +13,26 @@ struct DeckListView: View {
         NavigationStack {
             Group {
                 if model.decks.isEmpty {
-                    ContentUnavailableView(
-                        L10n.t("还没有可背的牌组", "No decks to study yet"),
-                        systemImage: "rectangle.stack",
-                        description: Text(L10n.t("到选项里导入词笺包后，这里会列出牌组。", "Import a deck package from Options and decks will appear here."))
-                    )
+                    ContentUnavailableView {
+                        Label(L10n.t("还没有可背的牌组", "No decks to study yet"), systemImage: "rectangle.stack")
+                    } description: {
+                        Text(
+                            model.sampleDeckURL == nil
+                            ? L10n.t("到选项里导入词笺包后，这里会列出牌组。", "Import a deck package from Options and decks will appear here.")
+                            : L10n.t("可以先导入示例牌组，或到选项里导入自己的词笺包。", "Import the sample deck, or import your own deck package from Options.")
+                        )
+                    } actions: {
+                        if model.sampleDeckURL != nil {
+                            Button(L10n.t("导入示例牌组", "Import sample deck")) {
+                                Task {
+                                    if let error = await model.importSampleDeck() {
+                                        model.errorText = error
+                                    }
+                                }
+                            }
+                            .disabled(model.isBusy || !model.collectionReady)
+                        }
+                    }
                 } else {
                     List {
                         ForEach(visibleRows) { row in

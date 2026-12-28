@@ -55,26 +55,13 @@ struct NumberAdjuster: View {
             }
         }
         .sheet(isPresented: $showingWheel) {
-            NavigationStack {
-                VStack(spacing: 0) {
-                    NumberWheelPicker(range: range, value: $wheelValue)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 216)
-                    Spacer(minLength: 0)
-                }
-                .navigationTitle(title)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(L10n.t("取消", "Cancel")) { showingWheel = false }
-                    }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button(L10n.t("完成", "Done")) { applyWheel() }
-                    }
-                }
+            WheelSheet(
+                title: title,
+                onCancel: { showingWheel = false },
+                onDone: applyWheel
+            ) {
+                NumberWheelPicker(range: range, value: $wheelValue)
             }
-            .presentationDetents([.height(320)])
-            .presentationDragIndicator(.visible)
         }
         .onChange(of: focused) { _, isFocused in
             if editing, !isFocused {
@@ -128,6 +115,7 @@ private struct NumberWheelPicker: UIViewRepresentable {
         let picker = UIPickerView()
         picker.dataSource = context.coordinator
         picker.delegate = context.coordinator
+        configureWheelPicker(picker)
         picker.selectRow(row(for: value), inComponent: 0, animated: false)
         return picker
     }
@@ -138,6 +126,10 @@ private struct NumberWheelPicker: UIViewRepresentable {
         if picker.selectedRow(inComponent: 0) != selected {
             picker.selectRow(selected, inComponent: 0, animated: false)
         }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIPickerView, context: Context) -> CGSize? {
+        CGSize(width: proposal.width ?? uiView.bounds.width, height: 216)
     }
 
     private func row(for value: Int) -> Int {

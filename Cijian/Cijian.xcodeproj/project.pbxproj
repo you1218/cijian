@@ -73,6 +73,12 @@
 		C1A55E060000000000000007 /* DeckPackageSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E060000000000000008 /* DeckPackageSource.swift */; };
 		C1A55E060000000000000009 /* AccountArchiveStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E06000000000000000A /* AccountArchiveStore.swift */; };
 		C1A55E06000000000000000B /* CollectionUpgrade.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E06000000000000000C /* CollectionUpgrade.swift */; };
+		C1A55E080000000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C1A55E080000000000000002 /* PrivacyInfo.xcprivacy */; };
+		C1A55E080000000000000003 /* zstd-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = C1A55E080000000000000004 /* zstd-LICENSE.txt */; };
+		C1A55E080000000000000005 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C1A55E080000000000000006 /* InfoPlist.strings */; };
+		C1A55E080000000000000009 /* SampleDeck.apkg in Resources */ = {isa = PBXBuildFile; fileRef = C1A55E08000000000000000A /* SampleDeck.apkg */; };
+		C1A55E090000000000000001 /* StudyDayClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E090000000000000002 /* StudyDayClock.swift */; };
+		C1A55E0A0000000000000001 /* WheelPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A55E0A0000000000000002 /* WheelPicker.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -159,7 +165,26 @@
 		C1A55E060000000000000008 /* DeckPackageSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DeckPackageSource.swift; path = Cijian/Import/DeckPackageSource.swift; sourceTree = "<group>"; };
 		C1A55E06000000000000000A /* AccountArchiveStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AccountArchiveStore.swift; path = Cijian/Archive/AccountArchiveStore.swift; sourceTree = "<group>"; };
 		C1A55E06000000000000000C /* CollectionUpgrade.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CollectionUpgrade.swift; path = Cijian/Storage/CollectionUpgrade.swift; sourceTree = "<group>"; };
+		C1A55E080000000000000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Cijian/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C1A55E080000000000000004 /* zstd-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = "zstd-LICENSE.txt"; path = "Cijian/ThirdPartyNotices/zstd-LICENSE.txt"; sourceTree = "<group>"; };
+		C1A55E080000000000000007 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "Cijian/zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C1A55E080000000000000008 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Cijian/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C1A55E08000000000000000A /* SampleDeck.apkg */ = {isa = PBXFileReference; lastKnownFileType = file; name = SampleDeck.apkg; path = Cijian/SampleDeck.apkg; sourceTree = "<group>"; };
+		C1A55E090000000000000002 /* StudyDayClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StudyDayClock.swift; path = Cijian/Storage/StudyDayClock.swift; sourceTree = "<group>"; };
+		C1A55E0A0000000000000002 /* WheelPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WheelPicker.swift; path = Cijian/Views/WheelPicker.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXVariantGroup section */
+		C1A55E080000000000000006 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C1A55E080000000000000007 /* zh-Hans */,
+				C1A55E080000000000000008 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		CF5BDB0BEAFE176F9629192A /* Frameworks */ = {
@@ -250,6 +275,7 @@
 				C1A55E060000000000000004 /* CollectionLibrary.swift */,
 				C1A55E060000000000000006 /* CollectionService.swift */,
 				C1A55E06000000000000000C /* CollectionUpgrade.swift */,
+				C1A55E090000000000000002 /* StudyDayClock.swift */,
 				C1A55E060000000000000008 /* DeckPackageSource.swift */,
 				C1A55E06000000000000000A /* AccountArchiveStore.swift */,
 				C2CDF0165EE09C867BFBB1C1 /* ZipReader.swift */,
@@ -268,9 +294,14 @@
 				C1A55E020000000000000008 /* StatsView.swift */,
 				C1A55E02000000000000000A /* StatsReportView.swift */,
 				C1A55E050000000000000004 /* DocumentView.swift */,
+				C1A55E0A0000000000000002 /* WheelPicker.swift */,
 				C1A55E050000000000000002 /* docs */,
 				B2B4367B873474FE1C68712A /* Cijian/Assets.xcassets */,
 				C098EA0D39C96A4201DF5255 /* Cijian/Info.plist */,
+				C1A55E080000000000000006 /* InfoPlist.strings */,
+				C1A55E080000000000000002 /* PrivacyInfo.xcprivacy */,
+				C1A55E080000000000000004 /* zstd-LICENSE.txt */,
+				C1A55E08000000000000000A /* SampleDeck.apkg */,
 				CE0598190A6B6E9AE5205B8B /* Cijian/Cijian-Bridging-Header.h */,
 			);
 			name = Cijian;
@@ -295,6 +326,7 @@
 				1CDF2F71A52B082132B04DFF /* Sources */,
 				CF5BDB0BEAFE176F9629192A /* Frameworks */,
 				C02F1309AF4906C92F1EAD44 /* Resources */,
+				C1A55E0A0000000000000003 /* Trim bundled docs */,
 			);
 			buildRules = (
 			);
@@ -346,10 +378,36 @@
 			files = (
 				FB90684E69A6C96ED866993E /* Cijian/Assets.xcassets in Resources */,
 				C1A55E050000000000000001 /* docs in Resources */,
+				C1A55E080000000000000001 /* PrivacyInfo.xcprivacy in Resources */,
+				C1A55E080000000000000003 /* zstd-LICENSE.txt in Resources */,
+				C1A55E080000000000000005 /* InfoPlist.strings in Resources */,
+				C1A55E080000000000000009 /* SampleDeck.apkg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C1A55E0A0000000000000003 /* Trim bundled docs */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Trim bundled docs";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "DOCS=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/docs\"\nif [ -d \"$DOCS\" ]; then\n  find \"$DOCS\" -name .DS_Store -delete\n  rm -f \"$DOCS/zh/项目设计.md\" \"$DOCS/en/Project-Design.md\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1CDF2F71A52B082132B04DFF /* Sources */ = {
@@ -374,6 +432,7 @@
 				C1A55E060000000000000003 /* CollectionLibrary.swift in Sources */,
 				C1A55E060000000000000005 /* CollectionService.swift in Sources */,
 				C1A55E06000000000000000B /* CollectionUpgrade.swift in Sources */,
+				C1A55E090000000000000001 /* StudyDayClock.swift in Sources */,
 				C1A55E060000000000000007 /* DeckPackageSource.swift in Sources */,
 				C1A55E060000000000000009 /* AccountArchiveStore.swift in Sources */,
 				E357CF4A25BDB5EC52AF6181 /* ZipReader.swift in Sources */,
@@ -395,6 +454,7 @@
 				C1A55E070000000000000001 /* AppearanceStore.swift in Sources */,
 				C1A55E040000000000000001 /* AccountWorkspace.swift in Sources */,
 				C1A55E050000000000000003 /* DocumentView.swift in Sources */,
+				C1A55E0A0000000000000001 /* WheelPicker.swift in Sources */,
 				2223FAE51B81B512032E21C5 /* debug.c in Sources */,
 				2FBA3AC23485C7E4891C672F /* entropy_common.c in Sources */,
 				5EF1AB293CEF5DAF37BB38B9 /* error_private.c in Sources */,
@@ -467,7 +527,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "Cijian/Cijian-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -546,7 +606,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "Cijian/Cijian-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

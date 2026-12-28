@@ -184,6 +184,7 @@ struct DeckOverviewView: View {
             }
             .onAppear(perform: reload)
             .onChange(of: model.decks.count) { _, _ in reload() }
+            .onChange(of: model.studyDayStamp) { _, _ in reload() }
         }
     }
 

@@ -72,6 +72,7 @@ struct StatsView: View {
         }
         .onChange(of: reviewRange) { _, _ in reloadReview() }
         .onChange(of: model.decks.count) { _, _ in reload() }
+        .onChange(of: model.studyDayStamp) { _, _ in reload() }
         .environmentObject(session)
     }
 

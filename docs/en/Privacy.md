@@ -27,13 +27,13 @@ CIJIAN does not send this data to the developer’s server or to any other netwo
 
 ## How long data stays on this device
 
-Signing out keeps this account’s collection, media, and avatar on this device by default, so you can continue later. You can also choose to clear this account’s local data when signing out. Clearing affects only this account on this device.
+Signing out keeps this account’s collection, media, and avatar on this device by default, so you can continue later. You can also choose to clear this account’s local data when signing out, or delete the account from Profile. Clearing or deleting affects only this account on this device.
 
 Deleting the app removes the app data stored on this device, subject to iOS behavior.
 
 ## Permission
 
-The app asks for photo library access only when you choose a photo avatar. You can keep studying with a preset avatar without granting that access. The app does not request network access and does not make network requests. On some China-region iPhones, the system may ask whether a newly installed app can use wireless data. That prompt comes from the system, not from CIJIAN going online. Denying it does not affect local study.
+The app asks for photo library access only when you choose a photo avatar. You can keep studying with a preset avatar without granting that access. The app does not request network access and does not make network requests. The card view only loads the local collection and media, and blocks content in imported cards that points to outside websites. On some China-region iPhones, the system may ask whether a newly installed app can use wireless data. That prompt comes from the system, not from CIJIAN going online. Denying it does not affect local study.
 
 ## Backups
 
