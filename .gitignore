@@ -9,4 +9,5 @@ build/
 *.dSYM.zip
 *.dSYM
 .swiftpm/
-Review/*.apkg
+Review/
+store/
